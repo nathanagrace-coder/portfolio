@@ -1,23 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { person, featured } from '../../lib/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = new URL(`${base}/`, Astro.site).href;
 const posts = [
-  { slug: 'template-post', title: '[ADD: title of your first post]', blurb: 'A template showing the structure every post on this site follows.' },
+  { href: featured.url, title: featured.title, blurb: featured.summary, where: 'Substack' },
 ];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: featured.title, url: featured.url,
+  author: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
+  about: ['NECBL', 'TrackMan', 'Four-seam fastball', 'Induced vertical break'],
+}];
 ---
 <Base
-  title="Writing and research"
-  description="Writing and research by Nathan Grace on baseball operations, scouting and league-level analytics."
+  title="Research"
+  description="Baseball research by Nathan Grace, including a six-season TrackMan study of four-seam fastball ride in the NECBL."
+  jsonLd={jsonLd}
 >
   <header class="page-head">
-    <h1>Writing and research</h1>
-    <p class="lede">Notes, research write-ups and short analyses. <span class="placeholder">[ADD: one sentence on what you plan to write about]</span></p>
+    <h1>Research</h1>
+    <p class="lede">Pitching and league-environment research. Longer pieces are published on Substack.</p>
   </header>
   <ul class="index-list">
     {posts.map((p) => (
       <li>
-        <h2><a href={`${base}/writing/${p.slug}/`}>{p.title}</a></h2>
+        <h2><a href={p.href}>{p.title}</a></h2>
         <p>{p.blurb}</p>
+        <p class="small"><a href={p.href}>Read it on {p.where}</a></p>
       </li>
     ))}
   </ul>

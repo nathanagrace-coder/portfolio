@@ -1,6 +1,7 @@
 # Nathan Grace: portfolio
 
-A static portfolio site (Astro) plus the R analysis behind its league-level baseball research.
+A static portfolio site (Astro) plus an R analysis pipeline. The five league-analysis case studies are
+shelved (not built) for now; see site/src/pages/_shelved-analysis/README.md to bring them back.
 
 ```
 portfolio/
@@ -16,7 +17,7 @@ cd analysis && Rscript run_all.R     # only when the data or charts change
 cd ../site && npm install && npm run dev
 ```
 
-`npm run build` copies `analysis/output/` into the site and builds `site/dist/`.
+`npm run build` builds `site/dist/`. (`npm run sync` copies `analysis/output/` into the site; it is only needed once the case studies are un-shelved.)
 `npm run og` regenerates the social preview image and the phone-free résumé PDF (needs Chrome).
 
 ## Go live on GitHub Pages (step by step)

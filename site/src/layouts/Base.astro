@@ -19,11 +19,10 @@ const ogUrl = new URL(u(ogImage), Astro.site).href;
 const fullTitle = title === person.name ? `${person.name} — Baseball operations & analytics` : `${title} — ${person.name}`;
 
 const nav = [
-  { href: 'analysis/', label: 'League analysis' },
+  { href: 'writing/', label: 'Research' },
   { href: 'tools/', label: 'Tools I’ve built' },
   { href: 'experience/', label: 'Experience' },
   { href: 'toolkit/', label: 'Toolkit' },
-  { href: 'writing/', label: 'Writing' },
   { href: 'contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
@@ -106,7 +105,7 @@ const ld = [personLd, ...jsonLd];
     <footer class="site-footer">
       <div class="wrap">
         <p><a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.linkedin}>LinkedIn</a></p>
-        <p>Analysis uses league, conference and team aggregates only. No individual player data appears on this site.</p>
+        <p>Research here uses league-level aggregates only. No individual player data appears on this site.</p>
       </div>
     </footer>
     <script is:inline>

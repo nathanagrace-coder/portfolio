@@ -1,18 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Seam from '../components/Seam.astro';
-import Chart from '../components/Chart.astro';
-import { person, quickFacts } from '../lib/site';
-import { findings, pct, rate } from '../lib/data';
+import { person, quickFacts, featured } from '../lib/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const w = findings('wood_vs_metal');
-const studies = [
-  ['wood-vs-metal', 'Wood vs. metal: the NECBL and D1 run environments'],
-  ['run-environment', 'Run environment: how scoring moved by league and conference'],
-  ['park-factors', 'Park factors: what one summer can and can’t tell you'],
-  ['pythagorean', 'Pythagorean wins: separating good teams from lucky ones'],
-  ['conference-strength', 'Conference strength in D1: who wins the cross-conference games'],
-];
 ---
 <Base
   title={person.name}
@@ -39,18 +29,14 @@ const studies = [
     </dl>
   </section>
 
-  <section aria-labelledby="teaser-h" class="teaser">
-    <h2 id="teaser-h">From the league analysis</h2>
-    <p class="lede">
-      Wood-bat NECBL hitters produced {pct(w.ratio.ISO, 0)} of NCAA Division I’s isolated power in 2026
-      ({rate(w.necbl.ISO)} vs. {rate(w.d1_2026.ISO)}) and struck out more often ({pct(w.necbl.K_pct)} vs. {pct(w.d1_2026.K_pct)}).
-      Built in R from league- and team-level aggregates only.
-    </p>
-    <Chart name="wood_vs_metal_team_iso" />
-    <h3>All five case studies</h3>
-    <ul class="index-list studies">
-      {studies.map((s) => <li><a href={`${base}/analysis/${s[0]}/`}>{s[1]}</a></li>)}
-    </ul>
+  <section aria-labelledby="featured-h" class="featured">
+    <h2 id="featured-h">Featured research</h2>
+    <h3><a href={featured.url}>{featured.title}</a></h3>
+    <p class="lede">{featured.summary}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={featured.url}>Read it on Substack</a>
+      <a class="btn btn-secondary" href={`${base}/writing/`}>All research</a>
+    </div>
   </section>
 </Base>
 
@@ -65,6 +51,6 @@ const studies = [
   .hero-status { font-weight: 650; display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-5); }
   .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c-seam); flex: none; }
   .facts { margin-bottom: var(--s-8); }
-  .teaser h2 { margin-top: 0; }
-  .studies li { padding: var(--s-3) 0; font-family: var(--font-display); font-weight: 600; font-size: var(--t-md); }
+  .featured h2 { margin-top: 0; }
+  .featured h3 { font-size: var(--t-xl); max-width: 30ch; margin-bottom: var(--s-3); }
 </style>

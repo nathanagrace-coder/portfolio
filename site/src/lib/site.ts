@@ -8,7 +8,7 @@ export const person = {
   linkedinLabel: 'linkedin.com/in/nathan-grace-mba',
   jobTitle: 'Director of Analytics, Northeastern University Baseball',
   pitch:
-    'Baseball operations and analytics staffer who builds authenticated R Shiny portals, research models and league-level analysis for coaches and scouts.',
+    'Baseball operations and analytics staffer who builds authenticated R Shiny portals and TrackMan pitching research for coaches and scouts.',
   seeking: '2027 co-op: baseball operations, scouting or analytics',
 };
 
@@ -45,7 +45,7 @@ export const roles = [
   },
   {
     org: 'Newport Gulls Baseball Club (NECBL)', place: 'Newport, RI', title: 'Director of Analytics and Scout Liaison',
-    dates: '2026', start: '2026',
+    dates: 'January 2026 – August 2026', start: '2026-01',
     bullets: [
       'Built and led the analytics operation, connecting player development, advance scouting, baseball technology, coaching, operations and professional scouting.',
       'Developed an authenticated R Shiny platform integrating TrackMan and Synergy data, video, scouting reports, player-development resources, statistical models and visualizations.',
@@ -54,7 +54,7 @@ export const roles = [
   },
   {
     org: 'Newport Gulls Baseball Club (NECBL)', place: 'Newport, RI', title: 'Baseball Operations Manager and TrackMan/Synergy Coordinator',
-    dates: '2025', start: '2025',
+    dates: 'January 2025 – August 2025', start: '2025-01',
     bullets: [
       'Operated and tagged TrackMan during games, managed Synergy camera workflows, completed postgame quality checks, and supported daily team operations and staff coordination.',
     ],
@@ -77,5 +77,13 @@ export const toolkit = {
 
 export const knowsAbout = [
   'Baseball operations', 'Baseball analytics', 'Scouting', 'MLB Draft scouting', 'Player development', 'R', 'R Shiny',
-  'Statistical modeling', 'TrackMan', 'Synergy Sports', 'TruMedia', 'NCAA Division I baseball', 'NECBL',
+  'Statistical modeling', 'Pitch movement', 'Induced vertical break', 'TrackMan', 'Synergy Sports', 'TruMedia', 'NCAA Division I baseball', 'NECBL',
 ];
+
+export const featured = {
+  title: 'A High-Ride Fastball Environment in the New England Collegiate Baseball League',
+  url: 'https://nategrace.substack.com/p/a-high-ride-fastball-environment',
+  datePublished: '2026-08-24',
+  summary:
+    'Six seasons of NECBL TrackMan data (2021–2026, 108,351 four-seam fastballs) show 2026 fastballs carrying more ride than expected. Four-seamers averaged 19.9 inches of induced vertical break against a model prediction of 18.94, built from velocity, spin, release point and extension. That +1.03-inch gap (95% interval: 0.28–1.76) is consistent with the league’s prominent-seamed ball adding ride, though observational data can’t prove the ball is the cause.',
+};
