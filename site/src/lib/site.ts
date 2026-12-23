@@ -82,6 +82,7 @@ export const knowsAbout = [
 
 export const featured = {
   title: 'A High-Ride Fastball Environment in the New England Collegiate Baseball League',
+  path: 'writing/high-ride-fastball/',
   url: 'https://nategrace.substack.com/p/a-high-ride-fastball-environment',
   datePublished: '2026-08-24',
   summary:

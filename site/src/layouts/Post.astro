@@ -1,0 +1,47 @@
+---
+// Layout for Markdown posts in src/pages/writing/*.md.
+// Frontmatter: title, description, summary, keywords, alsoOn { name, url } (optional), noindex (optional).
+import Base from './Base.astro';
+import { person } from '../lib/site';
+const { frontmatter: fm } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = new URL(`${base}/`, Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: fm.title, description: fm.description,
+  author: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
+  mainEntityOfPage: pageUrl, keywords: (fm.keywords ?? []).join(', '),
+  ...(fm.alsoOn ? { sameAs: fm.alsoOn.url } : {}),
+}];
+---
+<Base title={fm.metaTitle ?? fm.title} description={fm.description} ogType="article" jsonLd={jsonLd} noindex={fm.noindex}>
+  <article class="post">
+    <p class="crumb"><a href={`${base}/writing/`}>Research</a></p>
+    <h1>{fm.title}</h1>
+    {fm.subtitle && <p class="subtitle">{fm.subtitle}</p>}
+    <p class="byline">By <a href={`${base}/`}>{person.name}</a>{fm.alsoOn && <>. Also published on <a href={fm.alsoOn.url}>{fm.alsoOn.name}</a>.</>}</p>
+    {fm.summary && <div class="summary"><p>{fm.summary}</p></div>}
+    <div class="post-body"><slot /></div>
+    <hr />
+    <p class="small muted">
+      Questions or corrections: <a href={`mailto:${person.email}`}>{person.email}</a>.
+      <a href={`${base}/writing/`}>More research</a>
+    </p>
+  </article>
+</Base>
+<style>
+  .crumb { font-size: var(--t-sm); margin-bottom: var(--s-2); }
+  .post h1 { max-width: 24ch; }
+  .subtitle { font-size: var(--t-md); line-height: 1.45; color: var(--c-muted); max-width: 60ch; margin-bottom: var(--s-3); }
+  .byline { color: var(--c-muted); font-size: var(--t-sm); margin-bottom: var(--s-6); }
+  .post-body { max-width: var(--measure); }
+  .post-body :global(h2) { margin-top: var(--s-7); }
+  .post-body :global(h3) { margin-top: var(--s-5); font-size: var(--t-md); }
+  .post-body :global(img) { display: block; width: 100%; height: auto; margin: var(--s-5) 0 var(--s-2); border: 1px solid var(--c-rule); }
+  .post-body :global(p > em:only-child) { display: block; font-size: var(--t-sm); color: var(--c-muted); }
+  .post-body :global(table) { display: block; overflow-x: auto; margin: var(--s-4) 0; }
+  .post-body :global([align="right"]) { text-align: right; padding-left: var(--s-3); }
+  .post-body :global(table caption) { caption-side: top; text-align: left; font-size: var(--t-sm); color: var(--c-muted); padding-bottom: var(--s-2); }
+  .post-body :global(.formula) { font-weight: 650; border-left: 3px solid var(--c-seam); padding-left: var(--s-4); }
+  .post-body :global(.refs li) { font-size: var(--t-sm); margin-bottom: var(--s-2); overflow-wrap: anywhere; }
+</style>

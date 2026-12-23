@@ -1,32 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { person, featured } from '../../lib/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const root = new URL(`${base}/`, Astro.site).href;
-const posts = [
-  { href: featured.url, title: featured.title, blurb: featured.summary, where: 'Substack' },
-];
-const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'Article', headline: featured.title, url: featured.url,
-  author: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
-  about: ['NECBL', 'TrackMan', 'Four-seam fastball', 'Induced vertical break'],
-}];
+// Every Markdown post in this folder (files starting with _ are skipped), sorted by `order`.
+const posts = Object.values(import.meta.glob<any>(['./*.md', '!./_*.md'], { eager: true }))
+  .map((p) => ({ ...p.frontmatter, href: p.url }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 ---
 <Base
   title="Research"
   description="Baseball research by Nathan Grace, including a six-season TrackMan study of four-seam fastball ride in the NECBL."
-  jsonLd={jsonLd}
 >
   <header class="page-head">
     <h1>Research</h1>
-    <p class="lede">Pitching and league-environment research. Longer pieces are published on Substack.</p>
+    <p class="lede">Pitching and league-environment research.</p>
   </header>
   <ul class="index-list">
     {posts.map((p) => (
       <li>
         <h2><a href={p.href}>{p.title}</a></h2>
-        <p>{p.blurb}</p>
-        <p class="small"><a href={p.href}>Read it on {p.where}</a></p>
+        <p>{p.summary ?? p.description}</p>
+        {p.alsoOn && <p class="small muted">Also on <a href={p.alsoOn.url}>{p.alsoOn.name}</a></p>}
       </li>
     ))}
   </ul>

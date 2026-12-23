@@ -31,11 +31,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <section aria-labelledby="featured-h" class="featured">
     <h2 id="featured-h">Featured research</h2>
-    <h3><a href={featured.url}>{featured.title}</a></h3>
+    <h3><a href={`${base}/${featured.path}`}>{featured.title}</a></h3>
     <p class="lede">{featured.summary}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={featured.url}>Read it on Substack</a>
-      <a class="btn btn-secondary" href={`${base}/writing/`}>All research</a>
+      <a class="btn btn-primary" href={`${base}/${featured.path}`}>Read the study</a>
+      <a class="btn btn-secondary" href={featured.url}>On Substack</a>
     </div>
   </section>
 </Base>
