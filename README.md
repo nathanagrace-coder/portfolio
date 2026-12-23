@@ -1,5 +1,7 @@
 # Nathan Grace: portfolio
 
+**Live:** https://nategrace.com — GitHub Pages (repo nathanagrace-coder/portfolio, Actions deploy on every push to main), custom domain set in repo Settings → Pages. DNS is at GoDaddy: A records for @ → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 and a CNAME for www → nathanagrace-coder.github.io.
+
 A static portfolio site (Astro) plus an R analysis pipeline. The five league-analysis case studies are
 shelved (not built) for now; see site/src/pages/_shelved-analysis/README.md to bring them back.
 
