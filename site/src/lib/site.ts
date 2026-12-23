@@ -29,7 +29,7 @@ export const roles = [
     org: 'Reliance Baseball', place: 'Remote · Contract', title: 'Northeast Area Scout',
     dates: 'September 2026 – present', start: '2026-09',
     bullets: [
-      'Scout amateur and college players for the MLB Draft within about 90 miles of Boston, one to two days a week.',
+      'Scout amateur and college players for the MLB Draft within about 90 miles of Boston.',
       'Write 20–80 scouting reports and player evaluations on draft prospects for Reliance’s operations team.',
       'Build relationships with players, families, coaches and college programs across the territory.',
     ],
