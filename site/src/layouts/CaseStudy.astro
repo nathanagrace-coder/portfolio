@@ -1,0 +1,56 @@
+---
+// Case-study page: plain-language summary first (quotable), then question / data / method /
+// findings / limitations / front-office use. Emits Article + Dataset JSON-LD.
+import Base from './Base.astro';
+import { person } from '../lib/site';
+interface Props {
+  title: string; metaTitle?: string; description: string; slug: string; question: string;
+  data: string; seasons: string; sample: string; datasetName: string; keywords: string[]; csv: string; period: string;
+}
+const { title, metaTitle, description, slug, question, data, seasons, sample, datasetName, keywords, csv, period } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = new URL(`${base}/analysis/${slug}/`, Astro.site).href;
+const root = new URL(`${base}/`, Astro.site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
+    author: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
+    datePublished: '2026-12-22', dateModified: '2026-12-22', mainEntityOfPage: pageUrl, keywords: keywords.join(', '),
+    about: ['NECBL', 'NCAA Division I baseball', 'Baseball analytics'],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'Dataset', name: datasetName, description: `${description} League-, conference- and team-level aggregates only.`,
+    creator: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
+    temporalCoverage: period, url: pageUrl, isAccessibleForFree: true, keywords,
+    variableMeasured: keywords,
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL(`${base}/data/tables/${csv}`, Astro.site).href }],
+  },
+];
+---
+<Base title={metaTitle ?? title} description={description} ogType="article" jsonLd={jsonLd}>
+  <article>
+    <p class="crumb"><a href={`${base}/analysis/`}>League analysis</a></p>
+    <h1>{title}</h1>
+    <p class="byline">By <a href={`${base}/`}>{person.name}</a>, published <time datetime="2026-12-22">December 22, 2026</time></p>
+    <div class="summary"><slot name="summary" /></div>
+    <dl class="fields meta">
+      <div><dt>Question</dt><dd>{question}</dd></div>
+      <div><dt>Data</dt><dd>{data}</dd></div>
+      <div><dt>Seasons</dt><dd>{seasons}</dd></div>
+      <div><dt>Sample</dt><dd>{sample}</dd></div>
+    </dl>
+    <slot />
+    <hr />
+    <p class="small muted">
+      Reproduce every chart on this page with the R code in <code>/analysis</code> (see its README).
+      Each chart links its data as CSV. Questions or corrections: <a href={`mailto:${person.email}`}>{person.email}</a>.
+    </p>
+  </article>
+</Base>
+<style>
+  .crumb { font-size: var(--t-sm); margin-bottom: var(--s-2); }
+  .byline { color: var(--c-muted); font-size: var(--t-sm); margin-bottom: var(--s-5); }
+  .meta { margin-bottom: var(--s-6); }
+  .meta dd { font-family: var(--font-body); font-weight: 400; font-size: var(--t-base); line-height: 1.45; }
+  article :global(h2) { max-width: 30ch; }
+</style>

@@ -1,0 +1,11 @@
+node_modules/
+site/dist/
+site/.astro/
+.Rhistory
+.RData
+.Rproj.user/
+# Never commit raw or player-level source exports
+analysis/data-raw/
+*.rds
+.DS_Store
+.claude/settings.local.json

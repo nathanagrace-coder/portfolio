@@ -1,0 +1,161 @@
+{
+  "necbl": [
+    {
+      "team": "Bristol Blues",
+      "home_G": 18,
+      "road_G": 16,
+      "pf_raw": 0.483592,
+      "lo": 0.379147,
+      "hi": 0.623696,
+      "pf_shrunk": 0.57727,
+      "weight": 0.818597,
+      "park_factor_2021_2025": 0.924686
+    },
+    {
+      "team": "Danbury Westerners",
+      "home_G": 16,
+      "road_G": 16,
+      "pf_raw": 1.371795,
+      "lo": 1.075655,
+      "hi": 1.768617,
+      "pf_shrunk": 1.13655,
+      "weight": 0.367271,
+      "park_factor_2021_2025": 1.021374
+    },
+    {
+      "team": "Keene SwampBats",
+      "home_G": 21,
+      "road_G": 17,
+      "pf_raw": 0.939792,
+      "lo": 0.721882,
+      "hi": 1.222435,
+      "pf_shrunk": 0.969048,
+      "weight": 0.514078,
+      "park_factor_2021_2025": 1.132026
+    },
+    {
+      "team": "Mystic Schooners",
+      "home_G": 18,
+      "road_G": 19,
+      "pf_raw": 0.941953,
+      "lo": 0.73043,
+      "hi": 1.230666,
+      "pf_shrunk": 0.969931,
+      "weight": 0.51801,
+      "park_factor_2021_2025": 1.16604
+    },
+    {
+      "team": "North Adams SteepleCats",
+      "home_G": 17,
+      "road_G": 19,
+      "pf_raw": 1.062681,
+      "lo": 0.832514,
+      "hi": 1.33465,
+      "pf_shrunk": 1.031906,
+      "weight": 0.509023
+    },
+    {
+      "team": "Newport Gulls",
+      "home_G": 13,
+      "road_G": 18,
+      "pf_raw": 1.03661,
+      "lo": 0.757717,
+      "hi": 1.402271,
+      "pf_shrunk": 1.014463,
+      "weight": 0.395039,
+      "park_factor_2021_2025": 1.172969
+    },
+    {
+      "team": "North Shore Navigators",
+      "home_G": 21,
+      "road_G": 20,
+      "pf_raw": 0.952381,
+      "lo": 0.749476,
+      "hi": 1.24235,
+      "pf_shrunk": 0.975007,
+      "weight": 0.524856,
+      "park_factor_2021_2025": 0.947887
+    },
+    {
+      "team": "Ocean State Waves",
+      "home_G": 17,
+      "road_G": 19,
+      "pf_raw": 1.290882,
+      "lo": 1.04133,
+      "hi": 1.620929,
+      "pf_shrunk": 1.128698,
+      "weight": 0.44244,
+      "park_factor_2021_2025": 1.088143
+    },
+    {
+      "team": "Sanford Mainers",
+      "home_G": 20,
+      "road_G": 17,
+      "pf_raw": 0.92,
+      "lo": 0.712202,
+      "hi": 1.214328,
+      "pf_shrunk": 0.959052,
+      "weight": 0.511846,
+      "park_factor_2021_2025": 0.821908
+    },
+    {
+      "team": "Upper Valley Nighthawks",
+      "home_G": 18,
+      "road_G": 19,
+      "pf_raw": 1.115407,
+      "lo": 0.87963,
+      "hi": 1.399372,
+      "pf_shrunk": 1.05765,
+      "weight": 0.499536,
+      "park_factor_2021_2025": 1.017385
+    },
+    {
+      "team": "Valley Blue Sox",
+      "home_G": 16,
+      "road_G": 18,
+      "pf_raw": 0.782609,
+      "lo": 0.612731,
+      "hi": 0.987524,
+      "pf_shrunk": 0.85878,
+      "weight": 0.649612,
+      "park_factor_2021_2025": 0.931194
+    },
+    {
+      "team": "Vermont Mountaineers",
+      "home_G": 16,
+      "road_G": 17,
+      "pf_raw": 1.101372,
+      "lo": 0.836144,
+      "hi": 1.452157,
+      "pf_shrunk": 1.043568,
+      "weight": 0.429781
+    },
+    {
+      "team": "Martha's Vineyard Sharks",
+      "home_G": 19,
+      "road_G": 15,
+      "pf_raw": 1.250927,
+      "lo": 0.949057,
+      "hi": 1.661363,
+      "pf_shrunk": 1.086544,
+      "weight": 0.344896,
+      "park_factor_2021_2025": 0.916182
+    }
+  ],
+  "necbl_intervals_including_1": 9,
+  "necbl_median_home_G": 18,
+  "d1_teams_both_seasons": 192,
+  "d1_year_to_year_r": 0.197514,
+  "d1_median_weight": 0.370773,
+  "d1_teams_by_season": [
+    {
+      "season": 2025,
+      "n": 200
+    },
+    {
+      "season": 2026,
+      "n": 227
+    }
+  ],
+  "necbl_corr_2026_vs_2021_2025": 0.251091
+}

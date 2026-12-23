@@ -1,0 +1,11 @@
+{
+  "name": "park_factors_d1_stability",
+  "project": "park-factors",
+  "headline": "A D1 park factor from one season repeats only weakly the next (r = 0.20)",
+  "subtitle": "Each dot is a D1 team with 15+ home and 15+ road games in both seasons. The red line is the fitted trend; the dashed line is a perfect repeat.",
+  "alt": "Scatter plot of 192 D1 teams comparing 2025 and 2026 raw run park factors. Correlation is 0.20; the fitted line is much flatter than the perfect-repeat diagonal.",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "park_factors_d1_stability.csv",
+  "interactive": {}
+}

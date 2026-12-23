@@ -1,0 +1,11 @@
+{
+  "name": "run_env_league",
+  "project": "run-environment",
+  "headline": "NECBL runs per plate appearance fell from 0.138 (2021–25) to 0.128 in 2026; D1 stayed near 0.164",
+  "subtitle": "League runs per plate appearance. NECBL 2021–25 is one pooled value from the league constants table; bars start at zero.",
+  "alt": "Bar chart of runs per plate appearance: NCAA D1 2025 0.167, D1 2026 0.164, NECBL 2021 to 2025 pooled 0.138, NECBL 2026 0.128.",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal; NECBL 2021–25 league constants and NECBL 2026 tracked games (TrackMan) compiled in the author's league database",
+  "accessed": "2026-12-22",
+  "table": "run_env_league.csv",
+  "interactive": {}
+}

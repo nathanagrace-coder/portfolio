@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio-preview", "runtimeExecutable": "node", "runtimeArgs": ["site/node_modules/astro/astro.js", "preview", "--root", "site", "--port", "4322"], "port": 4322 }
+  ]
+}

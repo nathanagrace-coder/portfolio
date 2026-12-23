@@ -1,0 +1,62 @@
+{
+  "exponent_used": 1.83,
+  "exponent_fit_d1": 1.779156,
+  "exponent_fit_necbl": 1.769801,
+  "min_games": 30,
+  "rmse": [
+    {
+      "league": "NCAA D1",
+      "rmse_wins": 2.381857,
+      "teams": 472,
+      "sd_luck": 2.380985,
+      "max_luck": 7.375899,
+      "min_luck": -8.287915
+    },
+    {
+      "league": "NECBL",
+      "rmse_wins": 2.291467,
+      "teams": 13,
+      "sd_luck": 2.383486,
+      "max_luck": 4.097972,
+      "min_luck": -3.774381
+    }
+  ],
+  "d1_teams_both": 221,
+  "r_luck": 0.08749,
+  "r_actual": 0.54334,
+  "r_pythag": 0.568369,
+  "necbl_luckiest": {
+    "team": "Martha's Vineyard Sharks",
+    "luck": 4.097972,
+    "W": 26,
+    "L": 8,
+    "exp_W": 21.902028
+  },
+  "necbl_unluckiest": {
+    "team": "Vermont Mountaineers",
+    "luck": -3.774381,
+    "W": 11,
+    "L": 21,
+    "exp_W": 14.774381
+  },
+  "d1_luckiest": [
+    {
+      "season": 2025,
+      "team": "The Citadel",
+      "W": 28,
+      "L": 24,
+      "exp_W": 20.624101,
+      "luck": 7.375899
+    }
+  ],
+  "d1_unluckiest": [
+    {
+      "season": 2025,
+      "team": "Texas A&M University",
+      "W": 28,
+      "L": 26,
+      "exp_W": 36.287915,
+      "luck": -8.287915
+    }
+  ]
+}

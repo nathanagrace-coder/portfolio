@@ -1,0 +1,11 @@
+{
+  "name": "pythag_necbl",
+  "project": "pythagorean",
+  "headline": "Martha's Vineyard Sharks won 4.1 more games than their run differential predicted; Vermont Mountaineers won 3.8 fewer",
+  "subtitle": "NECBL 2026, tracked games only (31–41 per team). Ties excluded from the win totals.",
+  "alt": "Scatter plot of 13 NECBL teams, expected against actual wins, each labelled. Bristol Blues 19 actual, 18.2 expected; Danbury Westerners 15 actual, 17.3 expected; Keene SwampBats 23 actual, 21.6 expected; Mystic Schooners 18 actual, 19.2 expected; North Adams SteepleCats 9 actual, 10.0 expected; Newport Gulls 16 actual, 19.4 expected; North Shore Navigators 18 actual, 14.1 expected; Ocean State Waves 9 actual, 8.8 expected; Sanford Mainers 24 actual, 24.1 expected; Upper Valley Nighthawks 20 actual, 20.3 expected; Valley Blue Sox 15 actual, 14.4 expected; Vermont Mountaineers 11 actual, 14.8 expected; Martha's Vineyard Sharks 26 actual, 21.9 expected.",
+  "source": "NECBL 2026 tracked games (TrackMan) compiled in the author's league database",
+  "accessed": "2026-12-22",
+  "table": "pythag_necbl.csv",
+  "interactive": {}
+}

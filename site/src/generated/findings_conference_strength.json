@@ -1,0 +1,49 @@
+{
+  "conferences": 29,
+  "nonconf_games": 12252,
+  "min_games": 187,
+  "top": [
+    {
+      "conf": "Southeastern Conference",
+      "rd_pg": 4.761404,
+      "wpct": 0.794152,
+      "games": 855
+    },
+    {
+      "conf": "Atlantic Coast Conference",
+      "rd_pg": 3.792714,
+      "wpct": 0.744975,
+      "games": 796
+    },
+    {
+      "conf": "Big 12 Conference",
+      "rd_pg": 2.756966,
+      "wpct": 0.667183,
+      "games": 646
+    }
+  ],
+  "bottom": [
+    {
+      "conf": "Northeast Conference",
+      "rd_pg": -7.363636,
+      "wpct": 0.080214,
+      "games": 187
+    },
+    {
+      "conf": "Southwestern Athletic Conf.",
+      "rd_pg": -6.364807,
+      "wpct": 0.137339,
+      "games": 233
+    },
+    {
+      "conf": "Horizon League",
+      "rd_pg": -4.222222,
+      "wpct": 0.2,
+      "games": 225
+    }
+  ],
+  "clear_pos": 8,
+  "clear_neg": 18,
+  "r_kbb": 0.94133,
+  "r_ops": 0.591304
+}

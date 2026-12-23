@@ -1,0 +1,45 @@
+{
+  "d1_ra9": [7.136807, 6.949075],
+  "conferences": 29,
+  "conferences_down": 18,
+  "conf_ra9_2026_range": [5.364589, 9.906243],
+  "conf_corr_2025_2026": 0.919507,
+  "biggest_up": {
+    "conf": "Northeast Conference",
+    "change": 0.495005
+  },
+  "biggest_down": {
+    "conf": "Big South Conference",
+    "change": -1.479493
+  },
+  "highest_2026": {
+    "conf": "Northeast Conference",
+    "ra9": 9.906243
+  },
+  "lowest_2026": {
+    "conf": "Southeastern Conference",
+    "ra9": 5.364589
+  },
+  "runs_per_pa": [
+    {
+      "series": "NCAA D1",
+      "period": "2025",
+      "runs_per_pa": 0.167417
+    },
+    {
+      "series": "NCAA D1",
+      "period": "2026",
+      "runs_per_pa": 0.163963
+    },
+    {
+      "series": "NECBL",
+      "period": "2021–25 (pooled)",
+      "runs_per_pa": 0.138246
+    },
+    {
+      "series": "NECBL",
+      "period": "2026",
+      "runs_per_pa": 0.127721
+    }
+  ]
+}

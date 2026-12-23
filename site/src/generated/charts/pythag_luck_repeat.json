@@ -1,0 +1,11 @@
+{
+  "name": "pythag_luck_repeat",
+  "project": "pythagorean",
+  "headline": "Beating your run differential didn't carry over (r = 0.09); run differential predicted next year slightly better than record (0.57 vs 0.54)",
+  "subtitle": "How well each 2025 measure lines up with 2026. Bars start at zero.",
+  "alt": "Bar chart of correlations for 221 D1 teams. 2025 luck vs 2026 luck: 0.09. 2025 actual win% vs 2026 win%: 0.54. 2025 Pythagorean win% vs 2026 win%: 0.57.",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "pythag_luck_repeat.csv",
+  "interactive": {}
+}

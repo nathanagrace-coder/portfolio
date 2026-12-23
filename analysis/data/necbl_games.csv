@@ -1,0 +1,248 @@
+date,home,away,home_r,away_r,innings,complete,home_name,away_name
+2026-06-17,NEW,MYS,3,3,6,FALSE,Newport Gulls,Mystic Schooners
+2026-06-04,MYS,VIN,4,2,9,TRUE,Mystic Schooners,Vermont Mountaineers
+2026-06-05,NSG,KEN,3,6,10,TRUE,North Shore Navigators,Keene SwampBats
+2026-06-18,OCE,NEW,10,3,4,FALSE,Ocean State Waves,Newport Gulls
+2026-07-27,NEW,NAS,2,4,9,TRUE,Newport Gulls,North Adams SteepleCats
+2026-06-05,VM,MYS,2,3,9,TRUE,Martha's Vineyard Sharks,Mystic Schooners
+2026-07-02,DAN,KEN,6,7,9,TRUE,Danbury Westerners,Keene SwampBats
+2026-07-31,VAL,MYS,8,6,7,TRUE,Valley Blue Sox,Mystic Schooners
+2026-06-16,OCE,SAN,9,15,9,TRUE,Ocean State Waves,Sanford Mainers
+2026-07-23,OCE,NAS,2,6,9,TRUE,Ocean State Waves,North Adams SteepleCats
+2026-07-14,OCE,NEW,5,4,9,TRUE,Ocean State Waves,Newport Gulls
+2026-06-19,KEN,VIN,3,0,9,TRUE,Keene SwampBats,Vermont Mountaineers
+2026-06-14,VAL,KEN,4,10,9,TRUE,Valley Blue Sox,Keene SwampBats
+2026-07-20,UPV,NSG,10,2,9,TRUE,Upper Valley Nighthawks,North Shore Navigators
+2026-06-26,UPV,NAS,5,6,9,TRUE,Upper Valley Nighthawks,North Adams SteepleCats
+2026-06-12,NAS,UPV,0,0,1,FALSE,North Adams SteepleCats,Upper Valley Nighthawks
+2026-06-10,UPV,SAN,4,12,9,TRUE,Upper Valley Nighthawks,Sanford Mainers
+2026-07-16,BRI,NEW,2,3,9,TRUE,Bristol Blues,Newport Gulls
+2026-06-12,BRI,DAN,1,2,9,TRUE,Bristol Blues,Danbury Westerners
+2026-07-27,DAN,UPV,3,10,7,TRUE,Danbury Westerners,Upper Valley Nighthawks
+2026-07-16,KEN,NAS,13,5,9,TRUE,Keene SwampBats,North Adams SteepleCats
+2026-06-25,MYS,BRI,1,9,9,TRUE,Mystic Schooners,Bristol Blues
+2026-06-30,DAN,VM,2,4,9,TRUE,Danbury Westerners,Martha's Vineyard Sharks
+2026-07-20,VIN,NAS,8,2,9,TRUE,Vermont Mountaineers,North Adams SteepleCats
+2026-06-23,KEN,NEW,1,3,9,TRUE,Keene SwampBats,Newport Gulls
+2026-06-24,BRI,OCE,3,1,11,TRUE,Bristol Blues,Ocean State Waves
+2026-07-16,VAL,OCE,6,5,9,TRUE,Valley Blue Sox,Ocean State Waves
+2026-06-25,DAN,SAN,8,14,9,TRUE,Danbury Westerners,Sanford Mainers
+2026-07-12,OCE,KEN,1,6,7,TRUE,Ocean State Waves,Keene SwampBats
+2026-07-25,MYS,VAL,3,10,7,TRUE,Mystic Schooners,Valley Blue Sox
+2026-07-30,NSG,SAN,0,6,9,TRUE,North Shore Navigators,Sanford Mainers
+2026-07-01,KEN,NSG,14,5,9,TRUE,Keene SwampBats,North Shore Navigators
+2026-07-19,NAS,DAN,6,8,9,TRUE,North Adams SteepleCats,Danbury Westerners
+2026-07-10,NSG,KEN,8,4,9,TRUE,North Shore Navigators,Keene SwampBats
+2026-07-03,UPV,NAS,6,10,9,TRUE,Upper Valley Nighthawks,North Adams SteepleCats
+2026-06-27,OCE,MYS,3,8,9,TRUE,Ocean State Waves,Mystic Schooners
+2026-06-20,NAS,KEN,4,8,9,TRUE,North Adams SteepleCats,Keene SwampBats
+2026-07-06,UPV,BRI,5,9,9,TRUE,Upper Valley Nighthawks,Bristol Blues
+2026-07-31,KEN,UPV,10,3,9,TRUE,Keene SwampBats,Upper Valley Nighthawks
+2026-07-15,VAL,DAN,5,6,10,TRUE,Valley Blue Sox,Danbury Westerners
+2026-06-13,NAS,NSG,4,13,9,TRUE,North Adams SteepleCats,North Shore Navigators
+2026-07-13,SAN,VIN,6,4,7,TRUE,Sanford Mainers,Vermont Mountaineers
+2026-06-25,KEN,NSG,3,2,7,TRUE,Keene SwampBats,North Shore Navigators
+2026-07-19,BRI,VM,2,0,9,TRUE,Bristol Blues,Martha's Vineyard Sharks
+2026-06-14,VIN,OCE,1,3,7,TRUE,Vermont Mountaineers,Ocean State Waves
+2026-06-06,SAN,NSG,2,4,9,TRUE,Sanford Mainers,North Shore Navigators
+2026-06-05,OCE,DAN,1,20,9,TRUE,Ocean State Waves,Danbury Westerners
+2026-06-26,VAL,BRI,2,4,9,TRUE,Valley Blue Sox,Bristol Blues
+2026-06-19,VAL,NSG,4,2,9,TRUE,Valley Blue Sox,North Shore Navigators
+2026-06-08,VAL,DAN,5,2,9,TRUE,Valley Blue Sox,Danbury Westerners
+2026-07-25,VM,NSG,12,11,9,TRUE,Martha's Vineyard Sharks,North Shore Navigators
+2026-06-13,VIN,BRI,12,4,9,TRUE,Vermont Mountaineers,Bristol Blues
+2026-06-09,NSG,SAN,1,6,9,TRUE,North Shore Navigators,Sanford Mainers
+2026-07-19,UPV,KEN,10,9,9,TRUE,Upper Valley Nighthawks,Keene SwampBats
+2026-06-14,SAN,NAS,11,2,7,TRUE,Sanford Mainers,North Adams SteepleCats
+2026-06-21,DAN,VIN,2,3,6,FALSE,Danbury Westerners,Vermont Mountaineers
+2026-07-10,UPV,VIN,16,1,9,TRUE,Upper Valley Nighthawks,Vermont Mountaineers
+2026-07-18,NSG,BRI,2,14,9,TRUE,North Shore Navigators,Bristol Blues
+2026-06-04,KEN,DAN,3,2,9,TRUE,Keene SwampBats,Danbury Westerners
+2026-06-15,VM,DAN,6,5,9,TRUE,Martha's Vineyard Sharks,Danbury Westerners
+2026-07-22,BRI,UPV,4,4,9,TRUE,Bristol Blues,Upper Valley Nighthawks
+2026-07-24,UPV,SAN,2,1,9,TRUE,Upper Valley Nighthawks,Sanford Mainers
+2026-06-21,SAN,VAL,2,8,9,TRUE,Sanford Mainers,Valley Blue Sox
+2026-07-30,DAN,VAL,13,4,9,TRUE,Danbury Westerners,Valley Blue Sox
+2026-06-19,NAS,BRI,0,2,9,TRUE,North Adams SteepleCats,Bristol Blues
+2026-07-03,BRI,VM,2,3,9,TRUE,Bristol Blues,Martha's Vineyard Sharks
+2026-06-12,MYS,VAL,3,11,9,TRUE,Mystic Schooners,Valley Blue Sox
+2026-07-16,DAN,MYS,15,5,7,TRUE,Danbury Westerners,Mystic Schooners
+2026-07-02,VM,NEW,9,5,9,TRUE,Martha's Vineyard Sharks,Newport Gulls
+2026-07-10,MYS,VM,4,9,9,TRUE,Mystic Schooners,Martha's Vineyard Sharks
+2026-06-20,VAL,NEW,0,10,9,TRUE,Valley Blue Sox,Newport Gulls
+2026-06-24,NAS,VIN,5,4,9,TRUE,North Adams SteepleCats,Vermont Mountaineers
+2026-07-25,VAL,MYS,2,2,7,TRUE,Valley Blue Sox,Mystic Schooners
+2026-07-27,MYS,NSG,1,2,7,TRUE,Mystic Schooners,North Shore Navigators
+2026-07-05,BRI,DAN,3,3,10,TRUE,Bristol Blues,Danbury Westerners
+2026-06-06,VM,NEW,4,3,9,TRUE,Martha's Vineyard Sharks,Newport Gulls
+2026-07-17,BRI,VAL,2,0,7,TRUE,Bristol Blues,Valley Blue Sox
+2026-06-21,VM,BRI,4,7,9,TRUE,Martha's Vineyard Sharks,Bristol Blues
+2026-06-20,VM,MYS,7,8,10,TRUE,Martha's Vineyard Sharks,Mystic Schooners
+2026-07-08,SAN,VM,3,5,7,TRUE,Sanford Mainers,Martha's Vineyard Sharks
+2026-07-23,NSG,NEW,2,7,9,TRUE,North Shore Navigators,Newport Gulls
+2026-07-15,NAS,VIN,10,12,9,TRUE,North Adams SteepleCats,Vermont Mountaineers
+2026-06-07,UPV,VAL,6,14,9,TRUE,Upper Valley Nighthawks,Valley Blue Sox
+2026-06-19,UPV,SAN,6,4,9,TRUE,Upper Valley Nighthawks,Sanford Mainers
+2026-07-25,DAN,BRI,2,6,9,TRUE,Danbury Westerners,Bristol Blues
+2026-06-16,KEN,BRI,12,2,9,TRUE,Keene SwampBats,Bristol Blues
+2026-06-16,MYS,VM,6,8,9,TRUE,Mystic Schooners,Martha's Vineyard Sharks
+2026-06-11,NSG,VAL,6,7,9,TRUE,North Shore Navigators,Valley Blue Sox
+2026-07-17,VM,OCE,17,6,9,TRUE,Martha's Vineyard Sharks,Ocean State Waves
+2026-06-25,OCE,UPV,6,10,9,TRUE,Ocean State Waves,Upper Valley Nighthawks
+2026-06-12,SAN,KEN,4,0,9,TRUE,Sanford Mainers,Keene SwampBats
+2026-07-08,NSG,NAS,3,1,7,TRUE,North Shore Navigators,North Adams SteepleCats
+2026-07-06,SAN,KEN,2,4,9,TRUE,Sanford Mainers,Keene SwampBats
+2026-07-05,NSG,OCE,5,4,9,TRUE,North Shore Navigators,Ocean State Waves
+2026-07-02,MYS,UPV,3,5,9,TRUE,Mystic Schooners,Upper Valley Nighthawks
+2026-07-08,KEN,MYS,1,5,9,TRUE,Keene SwampBats,Mystic Schooners
+2026-06-15,NEW,NSG,3,4,9,TRUE,Newport Gulls,North Shore Navigators
+2026-06-28,NAS,NSG,2,4,8,TRUE,North Adams SteepleCats,North Shore Navigators
+2026-06-28,UPV,VIN,0,9,9,TRUE,Upper Valley Nighthawks,Vermont Mountaineers
+2026-07-31,OCE,VAL,8,11,7,TRUE,Ocean State Waves,Valley Blue Sox
+2026-07-17,VIN,NSG,0,0,1,FALSE,Vermont Mountaineers,North Shore Navigators
+2026-06-30,KEN,NAS,5,4,9,TRUE,Keene SwampBats,North Adams SteepleCats
+2026-06-09,VAL,VM,2,8,9,TRUE,Valley Blue Sox,Martha's Vineyard Sharks
+2026-06-17,VIN,UPV,6,13,9,TRUE,Vermont Mountaineers,Upper Valley Nighthawks
+2026-07-27,NSG,MYS,5,4,8,TRUE,North Shore Navigators,Mystic Schooners
+2026-07-28,SAN,VIN,5,2,9,TRUE,Sanford Mainers,Vermont Mountaineers
+2026-06-30,VIN,VAL,4,1,6,FALSE,Vermont Mountaineers,Valley Blue Sox
+2026-07-08,VM,SAN,2,0,7,TRUE,Martha's Vineyard Sharks,Sanford Mainers
+2026-06-13,OCE,MYS,1,9,9,TRUE,Ocean State Waves,Mystic Schooners
+2026-06-27,DAN,VAL,5,2,9,TRUE,Danbury Westerners,Valley Blue Sox
+2026-06-13,DAN,VAL,2,4,9,TRUE,Danbury Westerners,Valley Blue Sox
+2026-06-30,UPV,NEW,0,2,6,FALSE,Upper Valley Nighthawks,Newport Gulls
+2026-06-26,NEW,OCE,6,0,9,TRUE,Newport Gulls,Ocean State Waves
+2026-07-24,KEN,VIN,7,1,7,TRUE,Keene SwampBats,Vermont Mountaineers
+2026-06-17,KEN,SAN,1,3,9,TRUE,Keene SwampBats,Sanford Mainers
+2026-06-16,NAS,NEW,1,5,9,TRUE,North Adams SteepleCats,Newport Gulls
+2026-06-20,SAN,VIN,4,3,9,TRUE,Sanford Mainers,Vermont Mountaineers
+2026-07-22,DAN,OCE,13,0,9,TRUE,Danbury Westerners,Ocean State Waves
+2026-06-08,VIN,NAS,11,0,9,TRUE,Vermont Mountaineers,North Adams SteepleCats
+2026-07-17,BRI,VAL,0,2,9,TRUE,Bristol Blues,Valley Blue Sox
+2026-07-09,NAS,VAL,2,4,9,TRUE,North Adams SteepleCats,Valley Blue Sox
+2026-06-18,NSG,UPV,4,2,9,TRUE,North Shore Navigators,Upper Valley Nighthawks
+2026-07-25,OCE,NEW,5,6,9,TRUE,Ocean State Waves,Newport Gulls
+2026-07-31,VIN,NSG,4,4,8,TRUE,Vermont Mountaineers,North Shore Navigators
+2026-07-11,OCE,VM,5,8,9,TRUE,Ocean State Waves,Martha's Vineyard Sharks
+2026-07-08,BRI,OCE,9,2,9,TRUE,Bristol Blues,Ocean State Waves
+2026-07-17,SAN,UPV,9,5,9,TRUE,Sanford Mainers,Upper Valley Nighthawks
+2026-07-01,MYS,OCE,13,3,9,TRUE,Mystic Schooners,Ocean State Waves
+2026-07-04,SAN,NSG,16,3,9,TRUE,Sanford Mainers,North Shore Navigators
+2026-06-10,NEW,VIN,8,0,9,TRUE,Newport Gulls,Vermont Mountaineers
+2026-06-23,VIN,VM,3,4,9,TRUE,Vermont Mountaineers,Martha's Vineyard Sharks
+2026-06-12,NSG,VIN,1,11,9,TRUE,North Shore Navigators,Vermont Mountaineers
+2026-06-13,VM,UPV,9,6,7,TRUE,Martha's Vineyard Sharks,Upper Valley Nighthawks
+2026-06-20,UPV,OCE,5,4,9,TRUE,Upper Valley Nighthawks,Ocean State Waves
+2026-06-21,VIN,DAN,3,5,9,TRUE,Vermont Mountaineers,Danbury Westerners
+2026-06-27,NSG,NAS,4,0,9,TRUE,North Shore Navigators,North Adams SteepleCats
+2026-07-09,KEN,UPV,7,5,9,TRUE,Keene SwampBats,Upper Valley Nighthawks
+2026-06-04,BRI,OCE,2,1,9,TRUE,Bristol Blues,Ocean State Waves
+2026-06-04,VAL,NEW,2,2,11,TRUE,Valley Blue Sox,Newport Gulls
+2026-06-17,NSG,DAN,8,3,9,TRUE,North Shore Navigators,Danbury Westerners
+2026-06-28,VM,VAL,9,4,9,TRUE,Martha's Vineyard Sharks,Valley Blue Sox
+2026-06-26,NSG,VM,2,5,9,TRUE,North Shore Navigators,Martha's Vineyard Sharks
+2026-06-08,SAN,KEN,5,6,9,TRUE,Sanford Mainers,Keene SwampBats
+2026-07-13,DAN,MYS,5,11,9,TRUE,Danbury Westerners,Mystic Schooners
+2026-06-16,NSG,VIN,5,2,9,TRUE,North Shore Navigators,Vermont Mountaineers
+2026-07-02,NSG,VIN,10,5,9,TRUE,North Shore Navigators,Vermont Mountaineers
+2026-07-01,VM,BRI,6,15,9,TRUE,Martha's Vineyard Sharks,Bristol Blues
+2026-06-29,VM,OCE,5,4,9,TRUE,Martha's Vineyard Sharks,Ocean State Waves
+2026-06-19,NEW,DAN,10,5,9,TRUE,Newport Gulls,Danbury Westerners
+2026-07-19,OCE,MYS,4,16,9,TRUE,Ocean State Waves,Mystic Schooners
+2026-07-11,BRI,MYS,1,7,9,TRUE,Bristol Blues,Mystic Schooners
+2026-07-14,DAN,BRI,11,7,9,TRUE,Danbury Westerners,Bristol Blues
+2026-06-19,OCE,VM,12,6,9,TRUE,Ocean State Waves,Martha's Vineyard Sharks
+2026-07-22,VAL,SAN,7,5,9,TRUE,Valley Blue Sox,Sanford Mainers
+2026-06-17,BRI,VAL,5,3,9,TRUE,Bristol Blues,Valley Blue Sox
+2026-07-28,VM,MYS,8,7,9,TRUE,Martha's Vineyard Sharks,Mystic Schooners
+2026-06-17,NAS,OCE,6,9,11,TRUE,North Adams SteepleCats,Ocean State Waves
+2026-07-20,SAN,OCE,6,2,9,TRUE,Sanford Mainers,Ocean State Waves
+2026-07-28,NSG,UPV,0,12,9,TRUE,North Shore Navigators,Upper Valley Nighthawks
+2026-07-12,SAN,MYS,4,1,9,TRUE,Sanford Mainers,Mystic Schooners
+2026-06-14,BRI,MYS,1,4,9,TRUE,Bristol Blues,Mystic Schooners
+2026-07-15,UPV,MYS,7,6,9,TRUE,Upper Valley Nighthawks,Mystic Schooners
+2026-07-12,VAL,NEW,2,9,9,TRUE,Valley Blue Sox,Newport Gulls
+2026-06-13,VM,UPV,4,3,5,FALSE,Martha's Vineyard Sharks,Upper Valley Nighthawks
+2026-07-04,MYS,NEW,1,7,5,FALSE,Mystic Schooners,Newport Gulls
+2026-06-15,UPV,KEN,2,1,9,TRUE,Upper Valley Nighthawks,Keene SwampBats
+2026-07-17,NEW,KEN,19,2,9,TRUE,Newport Gulls,Keene SwampBats
+2026-07-14,UPV,NSG,3,1,9,TRUE,Upper Valley Nighthawks,North Shore Navigators
+2026-07-11,NSG,UPV,5,2,9,TRUE,North Shore Navigators,Upper Valley Nighthawks
+2026-07-13,NAS,UPV,3,9,9,TRUE,North Adams SteepleCats,Upper Valley Nighthawks
+2026-07-28,BRI,NAS,4,3,9,TRUE,Bristol Blues,North Adams SteepleCats
+2026-06-07,NAS,SAN,2,4,9,TRUE,North Adams SteepleCats,Sanford Mainers
+2026-06-28,BRI,KEN,3,0,4,FALSE,Bristol Blues,Keene SwampBats
+2026-06-28,NAS,NSG,2,6,7,TRUE,North Adams SteepleCats,North Shore Navigators
+2026-07-04,BRI,VAL,1,4,4,FALSE,Bristol Blues,Valley Blue Sox
+2026-06-07,BRI,VM,4,3,9,TRUE,Bristol Blues,Martha's Vineyard Sharks
+2026-06-30,BRI,SAN,2,9,7,TRUE,Bristol Blues,Sanford Mainers
+2026-06-29,NEW,SAN,0,0,2,FALSE,Newport Gulls,Sanford Mainers
+2026-07-15,NEW,VM,4,5,10,TRUE,Newport Gulls,Martha's Vineyard Sharks
+2026-07-09,MYS,NEW,10,9,10,TRUE,Mystic Schooners,Newport Gulls
+2026-06-04,SAN,UPV,5,2,10,TRUE,Sanford Mainers,Upper Valley Nighthawks
+2026-06-21,OCE,NSG,6,3,9,TRUE,Ocean State Waves,North Shore Navigators
+2026-07-06,NAS,VIN,7,3,9,TRUE,North Adams SteepleCats,Vermont Mountaineers
+2026-06-10,KEN,NSG,12,4,9,TRUE,Keene SwampBats,North Shore Navigators
+2026-06-08,NEW,BRI,3,0,6,FALSE,Newport Gulls,Bristol Blues
+2026-07-01,VAL,NAS,2,1,11,TRUE,Valley Blue Sox,North Adams SteepleCats
+2026-06-11,DAN,OCE,15,1,8,TRUE,Danbury Westerners,Ocean State Waves
+2026-06-05,NEW,UPV,1,7,9,TRUE,Newport Gulls,Upper Valley Nighthawks
+2026-06-24,NEW,VAL,12,11,9,TRUE,Newport Gulls,Valley Blue Sox
+2026-07-11,DAN,NAS,6,4,9,TRUE,Danbury Westerners,North Adams SteepleCats
+2026-07-15,NSG,SAN,6,7,9,TRUE,North Shore Navigators,Sanford Mainers
+2026-06-24,KEN,VM,7,11,9,TRUE,Keene SwampBats,Martha's Vineyard Sharks
+2026-07-28,OCE,VAL,0,2,6,FALSE,Ocean State Waves,Valley Blue Sox
+2026-06-24,UPV,NSG,8,0,9,TRUE,Upper Valley Nighthawks,North Shore Navigators
+2026-06-28,OCE,DAN,6,7,9,TRUE,Ocean State Waves,Danbury Westerners
+2026-06-08,MYS,OCE,8,4,9,TRUE,Mystic Schooners,Ocean State Waves
+2026-06-07,VIN,NSG,3,1,9,TRUE,Vermont Mountaineers,North Shore Navigators
+2026-06-09,DAN,NEW,4,15,9,TRUE,Danbury Westerners,Newport Gulls
+2026-07-04,NAS,KEN,7,3,9,TRUE,North Adams SteepleCats,Keene SwampBats
+2026-07-08,NSG,NAS,4,3,8,TRUE,North Shore Navigators,North Adams SteepleCats
+2026-07-07,SAN,UPV,2,6,9,TRUE,Sanford Mainers,Upper Valley Nighthawks
+2026-07-03,KEN,SAN,9,2,9,TRUE,Keene SwampBats,Sanford Mainers
+2026-07-14,VM,VAL,10,0,9,TRUE,Martha's Vineyard Sharks,Valley Blue Sox
+2026-07-10,VAL,BRI,5,7,9,TRUE,Valley Blue Sox,Bristol Blues
+2026-06-27,BRI,NEW,5,3,9,TRUE,Bristol Blues,Newport Gulls
+2026-06-13,SAN,NEW,5,4,9,TRUE,Sanford Mainers,Newport Gulls
+2026-07-20,VM,KEN,4,3,9,TRUE,Martha's Vineyard Sharks,Keene SwampBats
+2026-06-26,MYS,DAN,3,4,10,TRUE,Mystic Schooners,Danbury Westerners
+2026-06-29,VIN,MYS,6,17,9,TRUE,Vermont Mountaineers,Mystic Schooners
+2026-07-19,SAN,NSG,4,7,9,TRUE,Sanford Mainers,North Shore Navigators
+2026-07-20,NEW,BRI,8,2,9,TRUE,Newport Gulls,Bristol Blues
+2026-06-12,NEW,VM,2,3,9,TRUE,Newport Gulls,Martha's Vineyard Sharks
+2026-06-09,KEN,UPV,2,2,11,TRUE,Keene SwampBats,Upper Valley Nighthawks
+2026-07-23,BRI,KEN,0,0,6,FALSE,Bristol Blues,Keene SwampBats
+2026-07-19,VIN,NEW,11,1,9,TRUE,Vermont Mountaineers,Newport Gulls
+2026-07-14,MYS,KEN,4,4,10,TRUE,Mystic Schooners,Keene SwampBats
+2026-07-25,UPV,NAS,10,3,9,TRUE,Upper Valley Nighthawks,North Adams SteepleCats
+2026-06-10,OCE,BRI,8,6,9,TRUE,Ocean State Waves,Bristol Blues
+2026-07-24,KEN,VIN,4,2,7,TRUE,Keene SwampBats,Vermont Mountaineers
+2026-06-10,VM,NAS,9,2,9,TRUE,Martha's Vineyard Sharks,North Adams SteepleCats
+2026-07-10,NEW,OCE,3,6,9,TRUE,Newport Gulls,Ocean State Waves
+2026-07-01,VIN,SAN,2,1,3,FALSE,Vermont Mountaineers,Sanford Mainers
+2026-07-10,SAN,DAN,7,4,9,TRUE,Sanford Mainers,Danbury Westerners
+2026-07-11,KEN,VAL,6,5,9,TRUE,Keene SwampBats,Valley Blue Sox
+2026-06-06,DAN,VIN,3,3,5,FALSE,Danbury Westerners,Vermont Mountaineers
+2026-06-07,MYS,DAN,5,3,9,TRUE,Mystic Schooners,Danbury Westerners
+2026-06-11,VM,VIN,7,1,9,TRUE,Martha's Vineyard Sharks,Vermont Mountaineers
+2026-06-06,MYS,BRI,1,12,9,TRUE,Mystic Schooners,Bristol Blues
+2026-06-09,NAS,MYS,2,12,9,TRUE,North Adams SteepleCats,Mystic Schooners
+2026-06-24,MYS,SAN,2,3,9,TRUE,Mystic Schooners,Sanford Mainers
+2026-07-16,DAN,MYS,4,6,7,TRUE,Danbury Westerners,Mystic Schooners
+2026-07-02,OCE,BRI,6,2,9,TRUE,Ocean State Waves,Bristol Blues
+2026-07-08,NEW,VAL,7,6,9,TRUE,Newport Gulls,Valley Blue Sox
+2026-07-13,VIN,SAN,4,8,9,TRUE,Vermont Mountaineers,Sanford Mainers
+2026-06-06,VAL,OCE,4,5,9,TRUE,Valley Blue Sox,Ocean State Waves
+2026-06-27,VIN,SAN,2,4,9,TRUE,Vermont Mountaineers,Sanford Mainers
+2026-06-11,MYS,NEW,13,12,11,TRUE,Mystic Schooners,Newport Gulls
+2026-06-25,KEN,NSG,3,1,7,TRUE,Keene SwampBats,North Shore Navigators
+2026-06-11,UPV,KEN,6,2,9,TRUE,Upper Valley Nighthawks,Keene SwampBats
+2026-07-04,VIN,UPV,5,2,9,TRUE,Vermont Mountaineers,Upper Valley Nighthawks
+2026-07-22,VIN,KEN,9,1,9,TRUE,Vermont Mountaineers,Keene SwampBats
+2026-06-21,NAS,UPV,4,1,9,TRUE,North Adams SteepleCats,Upper Valley Nighthawks
+2026-06-29,KEN,NAS,10,2,9,TRUE,Keene SwampBats,North Adams SteepleCats
+2026-06-14,VIN,OCE,10,3,8,TRUE,Vermont Mountaineers,Ocean State Waves
+2026-07-13,VM,NEW,1,4,9,TRUE,Martha's Vineyard Sharks,Newport Gulls
+2026-06-14,SAN,NAS,2,8,7,TRUE,Sanford Mainers,North Adams SteepleCats
+2026-07-24,MYS,DAN,1,4,9,TRUE,Mystic Schooners,Danbury Westerners

@@ -1,0 +1,44 @@
+---
+// A chart as a <figure>: takeaway headline, inline SVG (themed by CSS variables),
+// source + date caption, a data table alternative, and download links.
+import { chart } from '../lib/data';
+interface Props { name: string; level?: 'h2' | 'h3'; maxRows?: number; }
+const { name, level = 'h3', maxRows = 60 } = Astro.props;
+const { meta, svg, rows } = chart(name);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const id = `chart-${name}`;
+const svgOut = svg.replace('<svg ', `<svg aria-labelledby="${id}-alt" focusable="false" `)
+  .replace(/(<svg[^>]*>)/, `$1<title id="${id}-alt">${meta.alt.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>`);
+const [header, ...body] = rows;
+const shown = body.slice(0, maxRows);
+const isNum = (v: string) => /^-?[\d.]+(e-?\d+)?$/.test(v) && v !== '';
+const Tag = level;
+const pretty = (h: string) => h.replace(/_/g, ' ').replace(/\bpct\b/g, '%').replace(/\bpg\b/g, 'per game').replace(/\bpf\b/gi, 'PF');
+const fmt = (v: string) => (isNum(v) ? (v.includes('.') ? Number(v).toString().replace(/^(-?)0\./, '$1.') : v) : v === 'NA' ? '—' : v);
+---
+<figure class="chart" aria-labelledby={`${id}-h`}>
+  <Tag id={`${id}-h`}>{meta.headline}</Tag>
+  <p class="sub">{meta.subtitle}</p>
+  <div class="plot" tabindex="0" role="region" aria-label={`Chart: ${meta.headline}`} set:html={svgOut} />
+  <figcaption>
+    Source: {meta.source}. Team- and league-level aggregates only; data accessed {meta.accessed}.
+    <span class="links">
+      {typeof meta.table === 'string' && <a href={`${base}/data/tables/${meta.table}`} download>Download data (CSV)</a>}
+      <a href={`${base}/data/charts/${name}_full.svg`}>Standalone chart (SVG)</a>
+      {typeof meta.interactive === 'string' && <a href={`${base}/data/interactive/${meta.interactive}`}>Interactive version</a>}
+    </span>
+  </figcaption>
+  {header && (
+    <details>
+      <summary>Show the data as a table</summary>
+      {body.length > maxRows && typeof meta.table === 'string' && <p class="small">Showing the first {maxRows} of {body.length} rows. <a href={`${base}/data/tables/${meta.table}`} download>Download all {body.length} rows (CSV)</a>.</p>}
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Data for: {meta.headline}</caption>
+          <thead><tr>{header.map((h, i) => <th scope="col" class={isNum(body[0]?.[i] ?? '') ? 'num' : undefined}>{pretty(h)}</th>)}</tr></thead>
+          <tbody>{shown.map((r) => <tr>{r.map((v) => <td class={isNum(v) ? 'num' : undefined}>{fmt(v)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  )}
+</figure>

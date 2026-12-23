@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { roles, education } from '../lib/site';
+---
+<Base
+  title="Experience"
+  description="Nathan Grace’s experience: Director of Analytics at Northeastern Baseball, Newport Gulls (NECBL) analytics and scout liaison, and Johnson & Wales player development."
+>
+  <header class="page-head">
+    <h1>Experience</h1>
+    <p class="lede">Four roles across college and summer-league baseball, most recent first.</p>
+  </header>
+  <ol class="timeline">
+    {roles.map((r) => (
+      <li>
+        <p class="when"><time datetime={r.start}>{r.dates}</time></p>
+        <div>
+          <h2>{r.title}</h2>
+          <p class="org">{r.org}, {r.place}</p>
+          <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <h2>Education</h2>
+  <dl class="edu">
+    {education.map((e) => (
+      <div><dt>{e.school}, {e.place}</dt><dd>{e.degree}<br /><span class="muted">{e.date}</span></dd></div>
+    ))}
+  </dl>
+</Base>
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--c-ink); }
+  .timeline > li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s-2) var(--s-6); padding: var(--s-5) 0; border-bottom: 1px solid var(--c-rule); max-width: none; }
+  .timeline h2 { margin: 0 0 var(--s-1); font-size: var(--t-lg); }
+  .when { font-family: var(--font-display); font-weight: 600; font-size: var(--t-md); color: var(--c-muted); margin: 0; }
+  .org { color: var(--c-muted); margin-bottom: var(--s-3); }
+  .timeline ul { padding-left: 1.1rem; margin: 0; }
+  .timeline ul li { margin-bottom: var(--s-2); }
+  .edu > div { padding: var(--s-3) 0; border-bottom: 1px solid var(--c-rule); }
+  .edu dt { font-weight: 650; }
+  .edu dd { margin: 0; }
+  @media (max-width: 40rem) { .timeline > li { grid-template-columns: 1fr; } }
+</style>

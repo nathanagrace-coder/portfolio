@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+// Descriptions come from the résumé and from public-safe summaries supplied by the project
+// sessions themselves. No player data, team data, hosting details or screenshots of real data.
+---
+<Base
+  title="Tools I’ve built"
+  description="R Shiny portals Nathan Grace built for a college program and an NECBL club: role-based access, validated data pipelines, scouting and development reports."
+>
+  <header class="page-head">
+    <h1>Tools I’ve built</h1>
+    <p class="lede">
+      Two authenticated R Shiny portals, built for the staffs who use them every day. They are described here at a high level;
+      the apps run on team data, so nothing from inside them is shown.
+    </p>
+  </header>
+
+  <section aria-labelledby="ne-h">
+    <h2 id="ne-h">College baseball staff portal</h2>
+    <p class="muted">Northeastern University Baseball · 2026 – present</p>
+    <p>
+      An authenticated web app that brings pitch-tracking, batted-ball, practice-device and video data into one place for a college program’s
+      coaching and support staff. Coaches use it to prepare for series and follow player development. Players get a limited view of their own
+      development pages. I build and maintain it.
+    </p>
+    <h3>Architecture</h3>
+    <ul>
+      <li>R Shiny app built from paired UI/server modules, with grouped navigation, a link for every page, team and report, and page-owned filters.</li>
+      <li>Login with role-based accounts and an admin screen for account management.</li>
+      <li>Database layer with forward-only, numbered SQL migrations that run the same on SQLite (local) and PostgreSQL (production).</li>
+      <li>A scheduled pipeline (<code>targets</code>) that validates every vendor export on arrival (schema, units, plausible ranges, duplicates), resolves identity through one master ID table, fails loudly, logs what it excluded, and precomputes heavy pages so they load fast.</li>
+      <li>One set of report builders produces both the on-screen pages and multi-page printable scouting packets.</li>
+    </ul>
+    <h3>Modeling and quality</h3>
+    <ul>
+      <li>Shrinkage (hierarchical / empirical-Bayes) estimates for small college samples, pooled toward D1 baselines, with cross-validation grouped by player. Models include expected outcomes, called-strike probability, run expectancy and win probability, each checked against a simple baseline before it ships.</li>
+      <li>200+ testthat test files that run against synthetic, fixed-seed databases; dependencies locked with renv; scripted deploys with health checks.</li>
+      <li>A check runner that fingerprints every file the checks read, so a deploy can skip checks that already passed on identical inputs.</li>
+      <li>Accessibility pass: one H1 per page, keyboard-reachable chart values, screen-reader descriptions, a skip link, and phone layouts that never scroll sideways.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="gulls-h">
+    <h2 id="gulls-h">Summer-league team analytics portal</h2>
+    <p class="muted">Newport Gulls (NECBL) · 2025–2026</p>
+    <p>
+      A password-protected R Shiny portal for a collegiate summer-league club. It turns pitch-tracking and game data into hitting, pitching,
+      catching and opponent reports, leaderboards and printable report cards. Coaches and staff use it for game prep and player development;
+      players get a limited view, and admins manage accounts and rosters.
+    </p>
+    <h3>Architecture</h3>
+    <ul>
+      <li>Three-tier role-based access (player, coach, admin) driven by a page-access rules table, with a route guard that keeps each role on the pages it may see.</li>
+      <li>Single-page navigation: the server swaps page modules in one content area instead of using tab panels, so it controls what each role can reach.</li>
+      <li>An offline build step compiles exports into one cached file that the app reads at startup, so the server does no heavy processing and boots fast.</li>
+      <li>A roster-upload tool that detects the header row and sheet, maps column aliases, validates rows, diffs the old and new rosters, and fuzzy-matches names for human review before saving.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="patterns-h">
+    <h2 id="patterns-h">Patterns from these apps used in the league analysis</h2>
+    <ul>
+      <li><strong>Sum counts, then compute rates.</strong> Never average rates. A <code>safe_div()</code> returns NA on a zero denominator, and innings are converted to outs before summing.</li>
+      <li><strong>Show the sample.</strong> Every rate on this site carries its n, and intervals where the sample is small.</li>
+      <li><strong>Shrink small samples toward a baseline.</strong> The park-factor study uses the same empirical-Bayes idea the portals use for player rates.</li>
+      <li><strong>Fixed color meaning.</strong> One color always means the same thing across charts: here, seam red is always the NECBL.</li>
+      <li><strong>Validate before publishing.</strong> Like the portals’ ingest checks, the analysis pipeline reconciles totals and fails the build on a privacy-scan hit.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="shots-h">
+    <h2 id="shots-h">Screenshots</h2>
+    <p>
+      <span class="placeholder">[ADD: screenshots rendered from each app’s synthetic test database, after checking every label for real names, team names and logos, and after team approval]</span>
+    </p>
+  </section>
+</Base>

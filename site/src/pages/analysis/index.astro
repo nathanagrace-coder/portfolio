@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { findings, num, pct } from '../../lib/data';
+const w = findings('wood_vs_metal'), re = findings('run_environment'), pf = findings('park_factors'),
+  py = findings('pythagorean'), cs = findings('conference_strength');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = [
+  { slug: 'wood-vs-metal', title: 'Wood vs. metal: the NECBL and D1 run environments',
+    blurb: `NECBL wood-bat hitters produced ${pct(w.ratio.ISO, 0)} of D1’s isolated power in 2026 and struck out more often.` },
+  { slug: 'run-environment', title: 'Run environment: how scoring moved by league and conference',
+    blurb: `D1 scoring fell in ${re.conferences_down} of ${re.conferences} conferences from 2025 to 2026; conferences sat up to ${num(re.conf_ra9_2026_range[1] - re.conf_ra9_2026_range[0], 1)} runs per nine apart.` },
+  { slug: 'park-factors', title: 'Park factors: what one summer can and can’t tell you',
+    blurb: `${pf.necbl_intervals_including_1} of 13 NECBL parks are statistically indistinguishable from average after one season; D1 park factors repeat at r = ${num(pf.d1_year_to_year_r)}.` },
+  { slug: 'pythagorean', title: 'Pythagorean wins: separating good teams from lucky ones',
+    blurb: `Run differential explains D1 records to within about ${num(py.rmse[0].rmse_wins, 1)} wins, and beating it didn’t carry over to the next season.` },
+  { slug: 'conference-strength', title: 'Conference strength in D1: who wins the cross-conference games',
+    blurb: `${cs.clear_pos} conferences were clearly above average in non-conference play; pitching K–BB% tracked strength at r = ${num(cs.r_kbb)}.` },
+];
+---
+<Base
+  title="League analysis"
+  description="Five league-level analyses in R comparing the wood-bat NECBL with NCAA D1: run environment, park factors, Pythagorean wins and conference strength."
+>
+  <header class="page-head">
+    <h1>League analysis</h1>
+    <p class="lede">
+      Five case studies on the wood-bat NECBL and NCAA Division I, built in R with tidyverse and ggplot2.
+      Every chart is made from league, conference or team aggregates. No individual player appears anywhere.
+    </p>
+  </header>
+  <ul class="index-list">
+    {items.map((i) => (
+      <li>
+        <h2><a href={`${base}/analysis/${i.slug}/`}>{i.title}</a></h2>
+        <p>{i.blurb}</p>
+      </li>
+    ))}
+  </ul>
+  <h2>How the analysis is built</h2>
+  <ul>
+    <li>Source tables are read where they live and summed to team level immediately; only team-, conference- and league-level files are kept.</li>
+    <li>Rates are built from summed counts, not averaged rates. Every chart has a takeaway headline, a source and date, a data table, and a CSV download.</li>
+    <li>A validation script reconciles team totals to league totals and scans the whole repository for player names before anything is published.</li>
+  </ul>
+</Base>

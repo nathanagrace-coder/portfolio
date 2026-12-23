@@ -1,0 +1,11 @@
+{
+  "name": "conference_strength",
+  "project": "conference-strength",
+  "headline": "Against other conferences, the Southeastern Conference outscored opponents by 4.8 runs a game; 8 conferences were clearly above zero, 18 clearly below",
+  "subtitle": "D1 non-conference games, 2025–26 combined. Red dots: the whole 90% interval is above zero.",
+  "alt": "Dot-and-interval chart of 29 Division I conferences ranked by run differential per non-conference game, from -7.4 to +4.8. 8 conferences have intervals entirely above zero and 18 entirely below.",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "conference_strength.csv",
+  "interactive": {}
+}

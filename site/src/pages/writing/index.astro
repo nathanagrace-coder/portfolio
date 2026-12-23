@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const posts = [
+  { slug: 'template-post', title: '[ADD: title of your first post]', date: '[ADD: date]', blurb: 'A template showing the structure every post on this site follows.' },
+];
+---
+<Base
+  title="Writing and research"
+  description="Writing and research by Nathan Grace on baseball operations, scouting and league-level analytics."
+>
+  <header class="page-head">
+    <h1>Writing and research</h1>
+    <p class="lede">Notes, research write-ups and short analyses. <span class="placeholder">[ADD: one sentence on what you plan to write about]</span></p>
+  </header>
+  <ul class="index-list">
+    {posts.map((p) => (
+      <li>
+        <h2><a href={`${base}/writing/${p.slug}/`}>{p.title}</a></h2>
+        <p>{p.date}. {p.blurb}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

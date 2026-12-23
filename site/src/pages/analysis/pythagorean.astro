@@ -1,0 +1,71 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Chart from '../../components/Chart.astro';
+import { findings, num } from '../../lib/data';
+const f = findings('pythagorean');
+const d1 = f.rmse.find((r: any) => r.league === 'NCAA D1');
+const ne = f.rmse.find((r: any) => r.league === 'NECBL');
+const lucky = f.d1_luckiest[0], unlucky = f.d1_unluckiest[0];
+---
+<CaseStudy
+  metaTitle="Pythagorean wins in D1 and the NECBL"
+  title="Pythagorean wins: separating good teams from lucky ones"
+  description={`Run differential predicts D1 records to within about ${num(d1.rmse_wins, 1)} wins, and beating it didn’t carry over from 2025 to 2026 (r = ${num(f.r_luck)}).`}
+  slug="pythagorean"
+  csv="pythag_d1.csv"
+  period="2025/2026"
+  question="How well does run differential explain team records, and does beating it say anything about next season?"
+  data="Team runs scored, runs allowed, wins and losses from final scores of tracked games"
+  seasons="D1 2025–2026; NECBL 2026"
+  sample={`${d1.teams} D1 team-seasons with ${f.min_games}+ games; 13 NECBL teams; ${f.d1_teams_both} D1 teams in both seasons`}
+  datasetName="NCAA D1 and NECBL Pythagorean expected wins"
+  keywords={['Pythagorean expectation', 'run differential', 'expected wins', 'regression to the mean', 'NECBL', 'NCAA Division I']}
+>
+  <Fragment slot="summary">
+    <p>
+      A team’s runs scored and allowed predict its record to within about {num(d1.rmse_wins, 1)} wins in D1 and {num(ne.rmse_wins, 1)} wins in the NECBL.
+      Teams that beat that prediction in 2025 were no more likely to beat it in 2026 (r = {num(f.r_luck)}). That “luck” doesn’t repeat, so run differential
+      is the better guide to how good a team really is.
+    </p>
+  </Fragment>
+
+  <h2>Question</h2>
+  <p>
+    A record mixes real quality with the timing of runs: which games the runs fell in, and how close games broke. The Pythagorean expectation strips out timing by asking
+    what record a team’s runs scored and allowed “should” produce. The gap between actual and expected wins is the plain-language luck story.
+  </p>
+
+  <h2>Data and method</h2>
+  <ul>
+    <li>Expected win% = R<sup>1.83</sup> ÷ (R<sup>1.83</sup> + RA<sup>1.83</sup>), the standard baseball exponent. Fitting the exponent to these data gives {num(f.exponent_fit_d1)} for D1 and {num(f.exponent_fit_necbl)} for the NECBL, close enough that 1.83 is kept.</li>
+    <li>Expected wins = expected win% × decisions (ties excluded). Luck = actual wins − expected wins.</li>
+    <li>D1 team-seasons need {f.min_games}+ games with final scores. To test persistence, each team’s 2025 luck per game is correlated with its 2026 luck per game.</li>
+  </ul>
+
+  <h2>Findings</h2>
+  <Chart name="pythag_d1" />
+  <p>
+    The biggest D1 outliers were {lucky.team} in {lucky.season} ({lucky.W}–{lucky.L}, {num(lucky.luck, 1)} wins above expectation) and {unlucky.team} in {unlucky.season}
+    ({unlucky.W}–{unlucky.L}, {num(Math.abs(unlucky.luck), 1)} below).
+  </p>
+  <Chart name="pythag_necbl" />
+  <Chart name="pythag_luck_repeat" />
+  <p>
+    Over {f.d1_teams_both} D1 teams, last year’s run differential lined up with this year’s record slightly better ({num(f.r_pythag)}) than last year’s
+    record did ({num(f.r_actual)}), while last year’s luck had almost no relationship with this year’s ({num(f.r_luck)}).
+  </p>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Records cover games with final scores in the tracked data (median of about 46–49 per D1 team, 31–41 per NECBL team), not every game played. About 1% of D1 games ended tied in the play-by-play, a sign of missing runs, and were left out.</li>
+    <li>Two D1 seasons give one year-to-year comparison; roster turnover in college baseball is large, which also weakens persistence.</li>
+    <li>Luck here includes bullpen sequencing and one-run-game strategy, which some teams may partly control.</li>
+  </ul>
+
+  <h2>What a front office could do with this</h2>
+  <ul>
+    <li>Judge teams, and the staffs running them, on run differential rather than record when the two disagree.</li>
+    <li>In a short summer season, expect a team several wins above its Pythagorean record to regress, and set expectations with that in mind.</li>
+    <li>Use expected wins as the baseline when evaluating in-season moves, so a lucky stretch isn’t mistaken for a fix.</li>
+  </ul>
+</CaseStudy>

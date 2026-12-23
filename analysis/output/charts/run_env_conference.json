@@ -1,0 +1,11 @@
+{
+  "name": "run_env_conference",
+  "project": "run-environment",
+  "headline": "Scoring dipped in 18 of 29 D1 conferences from 2025 to 2026; the league fell 0.19 runs per nine",
+  "subtitle": "Runs allowed per 9 innings by conference, from official season pitching totals. Axis starts at zero.",
+  "alt": "Dumbbell chart of 29 Division I conferences. Runs per nine innings ranged from 5.36 to 9.91 in 2026. Largest increase: Northeast Conference (+0.50). Largest decrease: Big South Conference (-1.48).",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "run_env_conference.csv",
+  "interactive": {}
+}

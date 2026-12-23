@@ -1,0 +1,66 @@
+{
+  "d1_coverage": [
+    {
+      "season": 2025,
+      "teams": 307,
+      "median_G": 46,
+      "teams_30G": 224,
+      "runs_games_vs_official": 0.7568
+    },
+    {
+      "season": 2026,
+      "teams": 308,
+      "median_G": 48,
+      "teams_30G": 248,
+      "runs_games_vs_official": 0.8223
+    }
+  ],
+  "d1_games_with_scores": [
+    {
+      "season": 2025,
+      "n": 6200
+    },
+    {
+      "season": 2026,
+      "n": 6753
+    }
+  ],
+  "d1_tied_games_excluded": "Tied finals (138 across 2025-26 at last run) are dropped in 01_aggregate_d1.R as likely missing runs",
+  "d1_seven_inning_games": [
+    {
+      "season": 2025,
+      "sched": 7,
+      "n": 212
+    },
+    {
+      "season": 2025,
+      "sched": 9,
+      "n": 5988
+    },
+    {
+      "season": 2026,
+      "sched": 7,
+      "n": 146
+    },
+    {
+      "season": 2026,
+      "sched": 9,
+      "n": 6607
+    }
+  ],
+  "necbl": {
+    "games_tracked": 247,
+    "games_complete": 230,
+    "team_G_range": [31, 41],
+    "pa_per_game": 40.6457,
+    "sf_recorded": 0,
+    "note_sf": "TrackMan tables record no sacrifice flies; NECBL BABIP denominator omits SF"
+  },
+  "privacy": {
+    "names_checked": 74232,
+    "files_scanned": 177,
+    "matches": 0,
+    "files_with_matches": []
+  },
+  "failures": []
+}

@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import { person, knowsAbout } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { title, description, ogImage = 'og/og-default.png', ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}/${p.replace(/^\//, '')}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const siteRoot = new URL(`${base}/`, Astro.site).href;
+const ogUrl = new URL(u(ogImage), Astro.site).href;
+const fullTitle = title === person.name ? `${person.name} — Baseball operations & analytics` : `${title} — ${person.name}`;
+
+const nav = [
+  { href: 'analysis/', label: 'League analysis' },
+  { href: 'tools/', label: 'Tools I’ve built' },
+  { href: 'experience/', label: 'Experience' },
+  { href: 'toolkit/', label: 'Toolkit' },
+  { href: 'writing/', label: 'Writing' },
+  { href: 'contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(u(href));
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${siteRoot}#person`,
+  name: person.name,
+  url: siteRoot,
+  email: `mailto:${person.email}`,
+  jobTitle: person.jobTitle,
+  worksFor: { '@type': 'SportsOrganization', name: 'Northeastern University Baseball' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Johnson & Wales University' },
+    { '@type': 'CollegeOrUniversity', name: 'Northeastern University' },
+  ],
+  knowsAbout,
+  sameAs: [person.linkedin],
+  memberOf: { '@type': 'Organization', name: 'Society for American Baseball Research' },
+};
+const ld = [personLd, ...jsonLd];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={person.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1b30" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={u('sitemap-index.xml')} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nathan Grace — baseball operations and analytics portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script is:inline>
+      (() => {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href={u('')} aria-current={path === u('') || path === `${base}/` ? 'page' : undefined}>Nathan Grace</a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            {nav.map((n) => <li><a href={u(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+            <li><a href={u('Nathan_Grace_Resume.pdf')}>Résumé (PDF)</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="wrap"><slot /></div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.linkedin}>LinkedIn</a></p>
+        <p>Analysis uses league, conference and team aggregates only. No individual player data appears on this site.</p>
+      </div>
+    </footer>
+    <script is:inline>
+      (() => {
+        const b = document.getElementById('theme-toggle');
+        const root = document.documentElement;
+        const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        const render = () => { b.setAttribute('aria-pressed', String(isDark())); };
+        b.addEventListener('click', () => { const next = isDark() ? 'light' : 'dark'; root.dataset.theme = next; localStorage.setItem('theme', next); render(); });
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { toolkit } from '../lib/site';
+const groups = [
+  { id: 'code', title: 'Code and data', items: toolkit.code },
+  { id: 'tech', title: 'Baseball technology', items: toolkit.baseballTech },
+  { id: 'certs', title: 'Certifications and affiliations', items: [...toolkit.certifications, ...toolkit.affiliations] },
+];
+---
+<Base
+  title="Toolkit and credentials"
+  description="Nathan Grace’s toolkit: R, R Shiny, SQL and XGBoost; TrackMan, Synergy, TruMedia, HitTrax, Blast Motion and Rapsodo; Google Data Analysis with R; SABR member."
+>
+  <header class="page-head">
+    <h1>Toolkit and credentials</h1>
+    <p class="lede">What I work with day to day, as listed on my résumé.</p>
+  </header>
+  <div class="groups">
+    {groups.map((g) => (
+      <section aria-labelledby={`g-${g.id}`}>
+        <h2 id={`g-${g.id}`}>{g.title}</h2>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-6); border-top: 1.5px solid var(--c-ink); }
+  .groups h2 { margin-top: var(--s-4); font-size: var(--t-lg); }
+  .groups ul { list-style: none; padding: 0; }
+  .groups li { padding: var(--s-2) 0; border-bottom: 1px solid var(--c-rule); }
+</style>

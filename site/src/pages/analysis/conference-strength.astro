@@ -1,0 +1,64 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Chart from '../../components/Chart.astro';
+import { findings, num, pct, shortConf, signed } from '../../lib/data';
+const f = findings('conference_strength');
+const top = f.top[0], bot = f.bottom[0];
+---
+<CaseStudy
+  metaTitle="D1 conference strength, 2025–26"
+  title="Conference strength in D1: who wins the cross-conference games"
+  description={`In 2025–26 non-conference play the ${shortConf(top.conf)} outscored other D1 conferences by ${num(top.rd_pg, 1)} runs a game; pitching K–BB% tracked strength (r = ${num(f.r_kbb)}).`}
+  slug="conference-strength"
+  csv="conference_strength.csv"
+  period="2025/2026"
+  question="How do D1 conferences compare when they play each other, and which league-level stats line up with that strength?"
+  data="Non-conference D1 vs. D1 game results; conference batting and pitching totals"
+  seasons="2025–2026 combined"
+  sample={`${f.nonconf_games.toLocaleString('en-US')} team-games in non-conference play; ${f.conferences} conferences (min. ${f.min_games} games)`}
+  datasetName="NCAA D1 conference strength from non-conference results"
+  keywords={['conference strength', 'non-conference games', 'run differential', 'K-BB%', 'OPS', 'NCAA Division I']}
+>
+  <Fragment slot="summary">
+    <p>
+      Against other conferences, the {shortConf(top.conf)} outscored opponents by {num(top.rd_pg, 1)} runs a game and won {pct(top.wpct, 0)} of its games in 2025–26;
+      the {shortConf(bot.conf)} was outscored by {num(Math.abs(bot.rd_pg), 1)}. {f.clear_pos} conferences were clearly above zero and {f.clear_neg} clearly below.
+      Conference pitching quality (strikeouts minus walks) lined up with those results far more closely (r = {num(f.r_kbb)}) than conference OPS did (r = {num(f.r_ops)}).
+    </p>
+  </Fragment>
+
+  <h2>Question</h2>
+  <p>
+    Conference stats are mostly earned against conference opponents, so they can’t say how strong a conference is. Non-conference games are the only direct comparison.
+    This page ranks conferences on those games, then checks which league-level offensive or pitching stats line up with that ranking.
+  </p>
+
+  <h2>Data and method</h2>
+  <ul>
+    <li>Every game between two D1 teams from different conferences, 2025 and 2026 combined. Independents are excluded.</li>
+    <li>Run differential per game with a 90% interval (mean ± 1.645 standard errors); win% with a 90% Wilson interval in the data table.</li>
+    <li>Conference offense (OBP, SLG, ISO, K%, BB%) and pitching (RA9, strikeouts minus walks per batter faced) come from summed season totals, all games.</li>
+  </ul>
+
+  <h2>Findings</h2>
+  <Chart name="conference_strength" />
+  <p>
+    The top three were the {f.top.map((t: any) => `${shortConf(t.conf)} (${signed(t.rd_pg, 1)})`).join(', ')}; the bottom three the
+    {' '}{f.bottom.map((t: any) => `${shortConf(t.conf)} (${signed(t.rd_pg, 1)})`).join(', ')}.
+  </p>
+  <Chart name="conference_kbb" />
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Non-conference schedules aren’t random: strong programs host more and schedule differently, and home field is not adjusted for here.</li>
+    <li>Correlation is not cause. Strong conferences recruit better pitchers and win more; K–BB% is a marker of quality, not proof that pitching alone drives the results.</li>
+    <li>Results cover games with final scores in the tracked data (about 80% of D1 games), across two seasons.</li>
+  </ul>
+
+  <h2>What a front office could do with this</h2>
+  <ul>
+    <li>Discount amateur stats compiled in weaker conferences using the non-conference gap, not a reputation-based list.</li>
+    <li>When comparing pitchers across conferences, weight K–BB% heavily: it was the conference-level stat most closely tied to winning cross-conference games.</li>
+    <li>Rebuild the ranking every spring after non-conference play ends, when the sample is largest.</li>
+  </ul>
+</CaseStudy>

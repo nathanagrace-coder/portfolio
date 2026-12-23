@@ -1,0 +1,20 @@
+{
+  "name": "nathan-grace-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-analysis.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview",
+    "og": "node scripts/make-og.mjs",
+    "resume": "node scripts/make-resume.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "astro": "^5.18.2"
+  }
+}

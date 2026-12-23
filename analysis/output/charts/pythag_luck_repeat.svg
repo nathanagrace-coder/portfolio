@@ -1,0 +1,60 @@
+<svg role="img" xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'  viewBox='0 0 576.00 216.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+
+<defs>
+  <clipPath id='cpMC4wMHw1NzYuMDB8MC4wMHwyMTYuMDA='>
+    <rect x='0.00' y='0.00' width='576.00' height='216.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwyMTYuMDA=)'>
+<rect x='0.00' y='0.000000000000028' width='576.00' height='216.00' style='stroke-width: 1.45; stroke: none; fill: var(--c-paper);' />
+</g>
+<defs>
+  <clipPath id='cpMjY1LjM1fDU2NC4wNHw3Ljk3fDE3Mi41Ng=='>
+    <rect x='265.35' y='7.97' width='298.69' height='164.59' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMjY1LjM1fDU2NC4wNHw3Ljk3fDE3Mi41Ng==)'>
+<polyline points='265.35,172.56 265.35,7.97 ' style='stroke-width: 0.85; stroke: var(--c-grid); stroke-linecap: butt;' />
+<polyline points='338.56,172.56 338.56,7.97 ' style='stroke-width: 0.85; stroke: var(--c-grid); stroke-linecap: butt;' />
+<polyline points='411.77,172.56 411.77,7.97 ' style='stroke-width: 0.85; stroke: var(--c-grid); stroke-linecap: butt;' />
+<polyline points='484.98,172.56 484.98,7.97 ' style='stroke-width: 0.85; stroke: var(--c-grid); stroke-linecap: butt;' />
+<polyline points='558.19,172.56 558.19,7.97 ' style='stroke-width: 0.85; stroke: var(--c-grid); stroke-linecap: butt;' />
+<rect x='265.35' y='24.69' width='25.62' height='28.29' style='stroke-width: 1.45; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: var(--c-faint);' />
+<rect x='265.35' y='76.12' width='159.11' height='28.29' style='stroke-width: 1.45; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: var(--c-ink);' />
+<rect x='265.35' y='127.55' width='166.44' height='28.29' style='stroke-width: 1.45; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: var(--c-ink);' />
+<text x='296.22' y='43.41' style='font-size: 12.80px;fill: var(--c-ink); font-family: var(--font-body);'>r = 0.09</text>
+<text x='429.71' y='94.84' style='font-size: 12.80px;fill: var(--c-ink); font-family: var(--font-body);'>r = 0.54</text>
+<text x='437.04' y='146.28' style='font-size: 12.80px;fill: var(--c-ink); font-family: var(--font-body);'>r = 0.57</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwyMTYuMDA=)'>
+<text x='258.63' y='146.17' text-anchor='end' style='font-size: 12.50px;fill: var(--c-ink); font-family: var(--font-body);'>2025 Pythagorean win%</text>
+<text x='258.63' y='94.74' text-anchor='end' style='font-size: 12.50px;fill: var(--c-ink); font-family: var(--font-body);'>2025 actual win%</text>
+<text x='258.63' y='43.30' text-anchor='end' style='font-size: 12.50px;fill: var(--c-ink); font-family: var(--font-body);'>2025 "luck" (wins above expected, per game)</text>
+<text x='265.35' y='188.94' text-anchor='middle' style='font-size: 13.50px;fill: var(--c-muted); font-family: var(--font-body);'>0.00</text>
+<text x='338.56' y='188.94' text-anchor='middle' style='font-size: 13.50px;fill: var(--c-muted); font-family: var(--font-body);'>0.25</text>
+<text x='411.77' y='188.94' text-anchor='middle' style='font-size: 13.50px;fill: var(--c-muted); font-family: var(--font-body);'>0.50</text>
+<text x='484.98' y='188.94' text-anchor='middle' style='font-size: 13.50px;fill: var(--c-muted); font-family: var(--font-body);'>0.75</text>
+<text x='558.19' y='188.94' text-anchor='middle' style='font-size: 13.50px;fill: var(--c-muted); font-family: var(--font-body);'>1.00</text>
+<text x='414.70' y='205.19' text-anchor='middle' style='font-size: 13.50px;fill: var(--c-muted); font-family: var(--font-body);'>Correlation with the following season (221 D1 teams in both years)</text>
+</g>
+</g>
+</svg>

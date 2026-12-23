@@ -1,0 +1,11 @@
+{
+  "name": "wood_vs_metal_team_iso",
+  "project": "wood-vs-metal",
+  "headline": "51% of D1 offenses out-slugged the most powerful NECBL lineup",
+  "subtitle": "Team ISO, 2026. Each dot is a team: 308 D1 teams with 1,000+ PA, 13 NECBL teams.",
+  "alt": "Strip plot of team isolated power. NECBL teams range from 0.063 to 0.153; D1 teams range from 0.080 to 0.296, with a median of 0.153.",
+  "source": "NECBL 2026 tracked games (TrackMan) compiled in the author's league database and NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "wood_vs_metal_team_iso.csv",
+  "interactive": {}
+}

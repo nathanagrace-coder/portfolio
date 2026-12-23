@@ -1,0 +1,38 @@
+---
+// TEMPLATE: copy this file to src/pages/writing/<your-slug>.astro, replace every [ADD: ...],
+// add the post to the list in writing/index.astro, and remove the noindex line below.
+import Base from '../../layouts/Base.astro';
+import { person } from '../../lib/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = new URL(`${base}/`, Astro.site).href;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: '[ADD: post title]',
+  author: { '@id': `${root}#person`, '@type': 'Person', name: person.name }, datePublished: '[ADD: YYYY-MM-DD]',
+}];
+---
+<Base title="Template post" description="Template for a writing post on Nathan Grace’s portfolio. Replace every placeholder before publishing." ogType="article" jsonLd={jsonLd} noindex>
+  <article class="prose">
+    <p class="small"><a href={`${base}/writing/`}>Writing and research</a></p>
+    <h1>[ADD: post title — state the finding, not the topic]</h1>
+    <p class="muted">[ADD: date] · [ADD: reading time]</p>
+
+    <div class="summary">
+      <p>[ADD: a 2–3 sentence plain-language summary of the finding, quotable on its own by a recruiter or a search tool.]</p>
+    </div>
+
+    <h2>The question</h2>
+    <p>[ADD: why this matters to a baseball operations, scouting or analytics staff.]</p>
+
+    <h2>What I did</h2>
+    <p>[ADD: data, at league or team level only, plus method and sample sizes.]</p>
+
+    <h2>What I found</h2>
+    <p>[ADD: findings, with a chart built by the R pipeline. Use the Chart component, e.g. &lt;Chart name="your_chart" /&gt;.]</p>
+
+    <h2>Limits</h2>
+    <p>[ADD: what the data can’t say.]</p>
+
+    <h2>What a team could do with this</h2>
+    <p>[ADD: one or two concrete uses.]</p>
+  </article>
+</Base>

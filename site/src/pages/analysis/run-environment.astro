@@ -1,0 +1,79 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Chart from '../../components/Chart.astro';
+import { findings, num, rate, signed, shortConf } from '../../lib/data';
+const f = findings('run_environment');
+const rp = Object.fromEntries(f.runs_per_pa.map((r: any) => [`${r.series} ${r.period}`, r.runs_per_pa]));
+const ne21 = rp['NECBL 2021–25 (pooled)'], ne26 = rp['NECBL 2026'];
+---
+<CaseStudy
+  metaTitle="Run environment: D1 conferences and NECBL"
+  title="Run environment: how scoring moved by league and conference"
+  description={`D1 scoring fell from ${num(f.d1_ra9[0])} to ${num(f.d1_ra9[1])} runs per nine from 2025 to 2026, dropping in ${f.conferences_down} of ${f.conferences} conferences; NECBL scoring dipped too.`}
+  slug="run-environment"
+  csv="run_env_conference.csv"
+  period="2021/2026"
+  question="How much does scoring move from season to season in each league, and how far apart are D1 conferences?"
+  data="D1 official season pitching totals by conference; NECBL 2026 tracked games plus a pooled 2021–25 league value"
+  seasons="D1 2025–2026; NECBL 2021–2026"
+  sample={`${f.conferences} D1 conferences; 13 NECBL teams`}
+  datasetName="NCAA D1 and NECBL run environment by season and conference"
+  keywords={['run environment', 'runs per nine innings', 'runs per plate appearance', 'NCAA conferences', 'NECBL', 'BBCOR']}
+>
+  <Fragment slot="summary">
+    <p>
+      Division I scoring dipped from {num(f.d1_ra9[0])} to {num(f.d1_ra9[1])} runs per nine innings between 2025 and 2026, and fell in
+      {f.conferences_down} of {f.conferences} conferences. The gap between conferences dwarfs the year-to-year change: in 2026 the
+      {shortConf(f.lowest_2026.conf)} allowed {num(f.lowest_2026.ra9)} runs per nine and the {shortConf(f.highest_2026.conf)} {num(f.highest_2026.ra9)}.
+      NECBL scoring in 2026 ({rate(ne26)} runs per plate appearance) ran below its 2021–25 level ({rate(ne21)}).
+    </p>
+  </Fragment>
+
+  <h2>Question</h2>
+  <p>
+    Every rate stat lives inside a run environment. A 4.00 ERA means something different in a conference that allows
+    {num(f.lowest_2026.ra9, 1)} runs per nine than in one that allows {num(f.highest_2026.ra9, 1)}. This page measures that environment at the
+    league and conference level, and asks how stable it is from one season to the next.
+  </p>
+
+  <h2>Data and method</h2>
+  <ul>
+    <li><strong>D1:</strong> runs allowed per nine innings (RA9) from official season pitching totals, summed by conference. RA9 counts every game, including non-conference games.</li>
+    <li><strong>NECBL:</strong> runs per plate appearance from the 2026 tracked games, compared with the league’s pooled 2021–25 value from the league-constants table in the author’s NECBL database.</li>
+    <li>Two D1 seasons and one pooled NECBL baseline are what the available data supports. That is a comparison, not a trend line; the page says so rather than drawing one.</li>
+  </ul>
+
+  <h2>Findings</h2>
+  <Chart name="run_env_conference" />
+  <p>
+    Conference run environments are sticky: the correlation between a conference’s 2025 and 2026 RA9 was {num(f.conf_corr_2025_2026)}.
+    The largest single-season drop was the {shortConf(f.biggest_down.conf)} ({signed(f.biggest_down.change, 2)} runs per nine); the largest rise was the
+    {shortConf(f.biggest_up.conf)} ({signed(f.biggest_up.change, 2)}).
+  </p>
+  <Chart name="run_env_league" />
+
+  <h3>Rule and equipment changes behind the long-run D1 trend</h3>
+  <p>These sourced changes frame any multi-season comparison. They are context, not variables in this two-season dataset.</p>
+  <ul>
+    <li>2011: NCAA adopts the BBCOR bat standard, with no grandfathering of older bats (<a href="https://s3.amazonaws.com/ncaanewsarchive/2010/aWide/new_bat_standards_coming_in_january.html">NCAA News</a>; first-season effect: <a href="https://s3.amazonaws.com/ncaanewsarchive/2011/april/baseballs-power-surge-drops-after-introduction-of-new-bats.html">NCAA News, April 2011</a>).</li>
+    <li>2015: Flat-seamed baseball used for the D1 championship after a November 2013 committee vote (<a href="https://www.ncaa.com/news/baseball/article/2013-11-05/di-committee-changes-flat-seamed-baseballs-2015-championship">NCAA.com</a>).</li>
+    <li>2020: 20-second action clock approved for the 2020 season (<a href="https://www.ncaa.org/news/2019/8/14/20-second-action-rule-approved-in-baseball.aspx">NCAA.org</a>).</li>
+    <li>2025: Timing and communication changes, including expanded one-way communication (<a href="https://www.ncaa.org/news/media-center-expanded-use-of-one-way-communication-approved-in-baseball/">NCAA.org</a>).</li>
+    <li>2027: Technology rules approved in August 2026, including an experimental ABS challenge system (<a href="https://www.ncaa.org/news/technology-rules-approved-for-baseball/">NCAA.org</a>).</li>
+    <li>NECBL: <span class="placeholder">[ADD: sourced NECBL rule or ball changes since 2021, from the league office or rulebook]</span></li>
+  </ul>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Two D1 seasons cannot separate a trend from noise. A longer series needs official historical totals; the NCAA trends publication stops at 2018.</li>
+    <li>The NECBL 2021–25 baseline is a single pooled value whose underlying season totals are not in this repository, so it cannot be split by year here.</li>
+    <li>Conference RA9 mixes conference strength with environment: a strong conference allows fewer runs partly because its pitchers are better, not only because its parks or weather suppress offense.</li>
+  </ul>
+
+  <h2>What a front office could do with this</h2>
+  <ul>
+    <li>Normalize amateur pitching and hitting lines to their conference environment before comparing players across conferences.</li>
+    <li>Refresh the adjustment every season, and weight conference environments over several seasons once more data is available, since single-season swings of more than a run per nine do happen.</li>
+    <li>Expect a scoring shift when the D1 rules change again in 2027, and re-baseline after the first month of play.</li>
+  </ul>
+</CaseStudy>

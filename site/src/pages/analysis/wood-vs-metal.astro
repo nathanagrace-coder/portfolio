@@ -1,0 +1,74 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Chart from '../../components/Chart.astro';
+import { findings, pct, rate, num } from '../../lib/data';
+const f = findings('wood_vs_metal');
+const re = findings('run_environment');
+const ne = f.necbl, d1 = f.d1_2026, d25 = f.d1_2025;
+---
+<CaseStudy
+  metaTitle="Wood vs. metal: NECBL vs. NCAA D1 offense"
+  title="Wood vs. metal: the NECBL and D1 run environments"
+  description={`NECBL wood-bat hitters produced ${pct(f.ratio.ISO, 0)} of NCAA D1's isolated power in 2026 and scored ${num(d1.R_per_G - ne.R_per_G, 1)} fewer runs per team-game, while striking out and walking more often.`}
+  slug="wood-vs-metal"
+  csv="wood_vs_metal_rates.csv"
+  period="2025/2026"
+  question="How different is the league-wide offensive environment in the wood-bat NECBL from BBCOR-metal NCAA Division I?"
+  data="League totals summed from team totals: NECBL 2026 tracked games; D1 official season totals for every team"
+  seasons="D1 2025–2026; NECBL 2026"
+  sample={`${ne.PA.toLocaleString('en-US')} NECBL PA; ${d1.PA.toLocaleString('en-US')} D1 PA (2026)`}
+  datasetName="NECBL vs NCAA D1 league offensive rates, 2025–2026"
+  keywords={['wood bats', 'BBCOR', 'isolated power', 'BABIP', 'strikeout rate', 'walk rate', 'NECBL', 'NCAA Division I']}
+>
+  <Fragment slot="summary">
+    <p>
+      In 2026, NECBL hitters swinging wood bats produced {pct(f.ratio.ISO, 0)} of Division I’s isolated power
+      ({rate(ne.ISO)} vs. {rate(d1.ISO)}) and homered on {pct(ne.HR_pct)} of plate appearances against {pct(d1.HR_pct)}.
+      They also struck out more ({pct(ne.K_pct)} vs. {pct(d1.K_pct)}) and walked more ({pct(ne.BB_pct)} vs. {pct(d1.BB_pct)}),
+      and NECBL teams scored {num(ne.R_per_G)} runs per game to D1’s {num(d1.R_per_G)}.
+    </p>
+  </Fragment>
+
+  <h2>Question</h2>
+  <p>
+    Scouts and front offices treat summer wood-bat leagues as a cleaner read on power than the spring college season.
+    Before anyone can adjust an individual line, they need to know the size of the gap at the league level: how much
+    power, contact and scoring change when the same population of college hitters moves from BBCOR metal to wood?
+  </p>
+
+  <h2>Data and method</h2>
+  <ul>
+    <li><strong>NCAA D1:</strong> season batting and pitching totals for all {f.d1_teams_1000pa} D1 teams,
+      summed to team, then to league. Runs per game come from final scores of every game with play-by-play.</li>
+    <li><strong>NECBL:</strong> plate-appearance outcomes from 230 complete tracked 2026 games, summed to team, then to league.</li>
+    <li>Rates are built from summed counts, never by averaging team rates. K% = K / PA, BB% = BB / PA, BABIP = (H − HR) / (AB − K − HR + SF), ISO = (2B + 2×3B + 3×HR) / AB.</li>
+  </ul>
+
+  <h2>Findings</h2>
+  <Chart name="wood_vs_metal_rates" />
+  <p>
+    Power is the biggest gap. Home-run rate in the NECBL is {pct(f.ratio.HR_pct, 0)} of the D1 rate, and isolated power is {pct(f.ratio.ISO, 0)}.
+    BABIP moves far less ({rate(ne.BABIP)} vs. {rate(d1.BABIP)}): balls in play still find holes about as often, but they leave the yard much less.
+    D1 itself barely moved between seasons (ISO {rate(d25.ISO)} in 2025, {rate(d1.ISO)} in 2026).
+  </p>
+  <Chart name="wood_vs_metal_team_iso" />
+  <p>
+    The overlap is small. {pct(f.share_d1_teams_above_best_necbl_iso, 0)} of D1 offenses posted a higher ISO than the most powerful NECBL lineup,
+    so a hitter whose power holds up in the NECBL is doing something most college lineups never show in the spring.
+  </p>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Wood is not the only difference. The NECBL draws from many conferences, plays a shorter season and sees different pitching, so this is a comparison of environments, not a controlled bat experiment.</li>
+    <li>NECBL figures cover 230 of the league’s 2026 games with complete tracking, not every game. TrackMan tables record no sacrifice flies, so NECBL BABIP omits SF from its denominator, which nudges it slightly lower.</li>
+    <li>D1 runs per game ({num(d1.R_per_G)}) come from games with play-by-play. Official runs-allowed totals give {num(re.d1_ra9[1])} runs per nine innings, which counts every game and every inning played.</li>
+    <li>One NECBL season. Year-to-year noise in a 13-team league is real; the 2021–25 pooled league run rate ({rate(f.necbl_2021_2025_r_pa)} runs per PA) is higher than 2026’s ({rate(ne.R_per_PA)}).</li>
+  </ul>
+
+  <h2>What a front office could do with this</h2>
+  <ul>
+    <li>Use the league-level ratios as a first-pass translation when comparing a hitter’s spring and summer lines, before applying park and opponent adjustments.</li>
+    <li>Treat summer power as the signal and summer BABIP as mostly noise: power changes the most between environments, BABIP the least.</li>
+    <li>Recalibrate every year. The gap is a league-level estimate that can drift with the ball, the bats and the talent pool.</li>
+  </ul>
+</CaseStudy>

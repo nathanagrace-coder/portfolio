@@ -1,0 +1,11 @@
+{
+  "name": "pythag_d1",
+  "project": "pythagorean",
+  "headline": "Runs scored and allowed explain D1 records to within about 2.4 wins per team",
+  "subtitle": "472 D1 team-seasons (2025–26) with 30+ tracked games. Dashed line = record matches run differential.",
+  "alt": "Scatter plot of 472 D1 team-seasons, expected wins on the x axis and actual wins on the y axis. Points hug the diagonal; root-mean-square miss is 2.4 wins; the luckiest team-season won 7.4 more than expected and the unluckiest 8.3 fewer.",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "pythag_d1.csv",
+  "interactive": "pythag_d1.html"
+}

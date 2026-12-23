@@ -1,0 +1,11 @@
+{
+  "name": "conference_kbb",
+  "project": "conference-strength",
+  "headline": "Conferences whose pitchers miss bats win the cross-conference games (r = 0.94); offensive OPS tracks less (r = 0.59)",
+  "subtitle": "Each dot is a D1 conference, 2025–26 combined. Pitching K–BB% uses all games; run differential uses non-conference games only.",
+  "alt": "Scatter plot of 29 conferences: pitchers' K minus BB rate against non-conference run differential per game. Correlation 0.94; the correlation for team OPS is 0.59.",
+  "source": "NCAA Division I team-season totals and game scores compiled from TruMedia and TrackMan exports in the author's analytics portal",
+  "accessed": "2026-12-22",
+  "table": "conference_kbb.csv",
+  "interactive": {}
+}
