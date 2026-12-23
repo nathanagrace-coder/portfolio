@@ -9,3 +9,4 @@ analysis/data-raw/
 *.rds
 .DS_Store
 .claude/settings.local.json
+PLAN.md

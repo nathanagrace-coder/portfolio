@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Seam from '../components/Seam.astro';
+import { Image } from 'astro:assets';
+import balls from '../assets/writing/high-ride-fastball/fig1-baseballs.jpg';
 import { person, quickFacts, featured } from '../lib/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -31,11 +33,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <section aria-labelledby="featured-h" class="featured">
     <h2 id="featured-h">Featured research</h2>
+    <div class="featured-grid">
+    <div>
     <h3><a href={`${base}/${featured.path}`}>{featured.title}</a></h3>
     <p class="lede">{featured.summary}</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={`${base}/${featured.path}`}>Read the study</a>
       <a class="btn btn-secondary" href={featured.url}>On Substack</a>
+    </div>
+    </div>
+    <a href={`${base}/${featured.path}`} class="featured-img" tabindex="-1" aria-hidden="true"><Image src={balls} alt="" widths={[480, 600]} sizes="(min-width: 60rem) 26rem, 100vw" /></a>
     </div>
   </section>
 </Base>
@@ -52,5 +59,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c-seam); flex: none; }
   .facts { margin-bottom: var(--s-8); }
   .featured h2 { margin-top: 0; }
+  .featured-grid { display: grid; gap: var(--s-5); align-items: start; }
+  @media (min-width: 60rem) { .featured-grid { grid-template-columns: minmax(0, 1fr) 26rem; } }
+  .featured-img img { display: block; width: 100%; height: auto; }
   .featured h3 { font-size: var(--t-xl); max-width: 30ch; margin-bottom: var(--s-3); }
 </style>

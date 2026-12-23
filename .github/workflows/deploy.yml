@@ -31,8 +31,8 @@ jobs:
       # The R pipeline runs locally (its sources are private); CI builds from the committed outputs.
       - run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
-          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://nategrace.com' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

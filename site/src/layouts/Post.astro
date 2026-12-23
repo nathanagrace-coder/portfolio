@@ -1,6 +1,6 @@
 ---
 // Layout for Markdown posts in src/pages/writing/*.md.
-// Frontmatter: title, description, summary, keywords, alsoOn { name, url } (optional), noindex (optional).
+// Frontmatter: title, ogImage (path under public/, 1200x630), ogImageAlt, description, summary, keywords, alsoOn { name, url } (optional), noindex (optional).
 import Base from './Base.astro';
 import { person } from '../lib/site';
 const { frontmatter: fm } = Astro.props;
@@ -14,7 +14,7 @@ const jsonLd = [{
   ...(fm.alsoOn ? { sameAs: fm.alsoOn.url } : {}),
 }];
 ---
-<Base title={fm.metaTitle ?? fm.title} description={fm.description} ogType="article" jsonLd={jsonLd} noindex={fm.noindex}>
+<Base title={fm.metaTitle ?? fm.title} description={fm.description} ogImage={fm.ogImage} ogImageAlt={fm.ogImageAlt} ogType="article" jsonLd={jsonLd} noindex={fm.noindex}>
   <article class="post">
     <p class="crumb"><a href={`${base}/writing/`}>Research</a></p>
     <h1>{fm.title}</h1>

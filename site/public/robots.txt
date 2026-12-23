@@ -17,4 +17,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://nathanagrace-coder.github.io/portfolio/sitemap-index.xml
+Sitemap: https://nategrace.com/sitemap-index.xml

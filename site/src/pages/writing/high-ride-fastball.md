@@ -8,6 +8,8 @@ summary: Six seasons of NECBL TrackMan data (2021–2026, 108,351 four-seam fast
 keywords: [induced vertical break, TrackMan, collegiate baseball, seam height, fastball ride, baseball aerodynamics, NECBL]
 alsoOn: { name: Substack, url: "https://nategrace.substack.com/p/a-high-ride-fastball-environment" }
 order: 1
+ogImage: og/og-high-ride-fastball.png
+ogImageAlt: The NECBL Rawlings baseball beside a low-seam conference ball, with the study title
 ---
 
 ## Abstract
