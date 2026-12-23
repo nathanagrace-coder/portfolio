@@ -4,16 +4,16 @@ import { roles, education } from '../lib/site';
 ---
 <Base
   title="Experience"
-  description="Nathan Grace’s experience: Director of Analytics at Northeastern Baseball, Newport Gulls (NECBL) analytics and scout liaison, and Johnson & Wales player development."
+  description="Nathan Grace’s experience: Reliance Baseball area scout, Northeastern Baseball analytics director, Newport Gulls (NECBL) analytics and Johnson & Wales player development."
 >
   <header class="page-head">
     <h1>Experience</h1>
-    <p class="lede">Four roles across college and summer-league baseball, most recent first.</p>
+    <p class="lede">Scouting and analytics roles across college, summer-league and draft baseball, most recent first.</p>
   </header>
   <ol class="timeline">
     {roles.map((r) => (
       <li>
-        <p class="when"><time datetime={r.start}>{r.dates}</time></p>
+        <p class="when">{r.start ? <time datetime={r.start}>{r.dates}</time> : r.dates}</p>
         <div>
           <h2>{r.title}</h2>
           <p class="org">{r.org}, {r.place}</p>

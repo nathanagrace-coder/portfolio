@@ -4,8 +4,8 @@
 export const person = {
   name: 'Nathan Grace',
   email: 'nathanagrace@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/nathan-grace-876267256',
-  linkedinLabel: 'linkedin.com/in/nathan-grace-876267256',
+  linkedin: 'https://www.linkedin.com/in/nathan-grace-mba',
+  linkedinLabel: 'linkedin.com/in/nathan-grace-mba',
   jobTitle: 'Director of Analytics, Northeastern University Baseball',
   pitch:
     'Baseball operations and analytics staffer who builds authenticated R Shiny portals, research models and league-level analysis for coaches and scouts.',
@@ -15,7 +15,7 @@ export const person = {
 export const quickFacts = [
   { label: 'Current role', value: 'Director of Analytics, Northeastern Baseball' },
   { label: 'MBA', value: 'Northeastern, Analytics (expected 2028)' },
-  { label: 'GPA', value: '3.94 (B.S., Johnson & Wales, 2026)' },
+  { label: 'Scouting', value: 'Northeast Area Scout, Reliance Baseball' },
   { label: 'Seeking', value: '2027 co-op: baseball ops, scouting, analytics' },
 ];
 
@@ -25,6 +25,15 @@ export const education = [
 ];
 
 export const roles = [
+  {
+    org: 'Reliance Baseball', place: 'Boston, MA', title: 'Northeast Area Scout',
+    dates: '[ADD: start month and year] – present', start: '',
+    bullets: [
+      'Scout amateur and college players for the MLB Draft across a territory within about 90 miles of Boston, at games one to two days a week.',
+      'Write scouting reports and player evaluations on the 20–80 scale and work with Reliance’s operations team on draft prospects.',
+      'Build relationships with players, families, coaches and college programs across the territory.',
+    ],
+  },
   {
     org: 'Northeastern University Baseball', place: 'Boston, MA', title: 'Director of Analytics',
     dates: 'September 2026 – present', start: '2026-09',
@@ -67,6 +76,6 @@ export const toolkit = {
 };
 
 export const knowsAbout = [
-  'Baseball operations', 'Baseball analytics', 'Scouting', 'Player development', 'R', 'R Shiny',
+  'Baseball operations', 'Baseball analytics', 'Scouting', 'MLB Draft scouting', 'Player development', 'R', 'R Shiny',
   'Statistical modeling', 'TrackMan', 'Synergy Sports', 'TruMedia', 'NCAA Division I baseball', 'NECBL',
 ];

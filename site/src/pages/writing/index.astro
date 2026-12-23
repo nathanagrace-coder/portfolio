@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const posts = [
-  { slug: 'template-post', title: '[ADD: title of your first post]', date: '[ADD: date]', blurb: 'A template showing the structure every post on this site follows.' },
+  { slug: 'template-post', title: '[ADD: title of your first post]', blurb: 'A template showing the structure every post on this site follows.' },
 ];
 ---
 <Base
@@ -17,7 +17,7 @@ const posts = [
     {posts.map((p) => (
       <li>
         <h2><a href={`${base}/writing/${p.slug}/`}>{p.title}</a></h2>
-        <p>{p.date}. {p.blurb}</p>
+        <p>{p.blurb}</p>
       </li>
     ))}
   </ul>

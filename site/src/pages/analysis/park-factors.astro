@@ -13,7 +13,7 @@ const hi = ne[0], lo = ne[ne.length - 1];
   slug="park-factors"
   csv="park_factors_necbl.csv"
   period="2021/2026"
-  question="Which NECBL and D1 parks inflate or suppress scoring, and how much of a one-season park factor is real?"
+  question="Which NECBL and D1 parks raise or lower scoring, and how much of a one-season park factor is real?"
   data="Home and road runs (scored plus allowed) per game, from final scores of tracked NECBL and D1 games"
   seasons="NECBL 2026 (compared with 2021–25); D1 2025–2026"
   sample={`NECBL: ${f.necbl_median_home_G} home games per team (median); D1: ${f.d1_teams_both_seasons} teams in both seasons`}
@@ -22,52 +22,50 @@ const hi = ne[0], lo = ne[ne.length - 1];
 >
   <Fragment slot="summary">
     <p>
-      One season is not enough to pin down a park. In the NECBL, {f.necbl_intervals_including_1} of 13 parks have a 2026 run-factor interval that includes
-      league average; after shrinking toward 1.00, estimates run from {num(lo.pf_shrunk)} ({lo.team}) to {num(hi.pf_shrunk)} ({hi.team}).
-      In D1, a team’s 2025 park factor correlated only {num(f.d1_year_to_year_r)} with its 2026 value, so most of a single-season number is noise.
+      One season isn’t enough to pin down a park. {f.necbl_intervals_including_1} of 13 NECBL parks have a 2026 interval that includes league average.
+      After pulling each estimate toward 1.00, they range from {num(lo.pf_shrunk)} ({lo.team}) to {num(hi.pf_shrunk)} ({hi.team}).
+      In D1, a team’s 2025 park factor correlated only {num(f.d1_year_to_year_r)} with its 2026 value.
     </p>
   </Fragment>
 
-  <h2>Question</h2>
+  <h2>Why look at this</h2>
   <p>
-    Park factors are the first adjustment anyone makes to a summer-league stat line, and in a 13-team league with roughly 20 home games
-    per park they are also the easiest to over-trust. This page estimates them and measures how much to believe them.
+    Park factors are usually the first adjustment to a summer stat line. With about 20 home games per park in a 13-team league, they’re also easy to over-trust.
   </p>
 
   <h2>Data and method</h2>
   <ul>
-    <li>For each team: run factor = (runs scored + allowed per game at home) ÷ (runs scored + allowed per game on the road). 1.00 is neutral.</li>
-    <li>90% intervals come from 2,000 bootstrap resamples of each team’s home and road games.</li>
-    <li>Shrinkage (empirical Bayes): the spread of true park effects is estimated as the observed variance minus average sampling variance.
-      Each park is then pulled toward 1.00 in proportion to its own uncertainty. The median NECBL park keeps about {num(f.necbl.map((d: any) => d.weight).sort((a: number, b: number) => a - b)[6] * 100, 0)}% of its raw deviation.</li>
-    <li>For D1, the same factor is computed separately for 2025 and 2026 (teams with 15+ home and 15+ road games each season), then correlated across seasons.</li>
+    <li>Run factor = (runs scored + allowed per game at home) ÷ (runs scored + allowed per game on the road). 1.00 is neutral.</li>
+    <li>90% intervals from 2,000 bootstrap resamples of each team’s home and road games.</li>
+    <li>Shrinkage (empirical Bayes): the spread of true park effects is the observed variance minus the average sampling variance.
+      Each park is pulled toward 1.00 based on its own uncertainty. The median NECBL park keeps about {num(f.necbl.map((d: any) => d.weight).sort((a: number, b: number) => a - b)[6] * 100, 0)}% of its raw difference from average.</li>
+    <li>D1: the same factor for 2025 and 2026 separately (teams with 15+ home and 15+ road games each season), then correlated across seasons.</li>
   </ul>
 
   <h2>Findings</h2>
   <Chart name="park_factors_necbl" />
   <p>
-    The 2026 estimates also disagree with the 2021–25 values stored in the same NECBL database (correlation {num(f.necbl_corr_2026_vs_2021_2025)}),
-    which is what small samples would produce even if parks did not change at all. {lo.team} is the one strong signal: its home games averaged far fewer
-    runs than its road games, and the whole interval sits below 1.00.
+    The 2026 numbers don’t line up well with the 2021–25 values in the same NECBL database (correlation {num(f.necbl_corr_2026_vs_2021_2025)}),
+    which small samples would produce even if no park changed. {lo.team} is the one clear signal: its whole interval sits below 1.00.
   </p>
   <Chart name="park_factors_d1_stability" />
   <p>
-    With 20 to 30 home games per D1 team per season, park factors barely carry over. The shrinkage weights agree: the median D1 park keeps
-    about {num(f.d1_median_weight * 100, 0)}% of its raw single-season deviation.
+    With 20 to 30 home games per D1 team per season, park factors barely carry over. The median D1 park keeps about
+    {num(f.d1_median_weight * 100, 0)}% of its raw single-season difference after shrinkage.
   </p>
 
   <h2>Limitations</h2>
   <ul>
     <li>Tracked games only: NECBL teams have 13–21 home games in the data, not the full schedule.</li>
-    <li>{lo.team}’s 2026 home games averaged under six total runs. That fits a pitcher-friendly park, but missing run tags in that park’s tracking would look the same. <span class="placeholder">[ADD: check {lo.team} 2026 home scores against official NECBL box scores]</span></li>
-    <li>Neutral-site and tournament games are counted as the listed home team’s games, and schedules are unbalanced, so road environments differ by team.</li>
-    <li>These are run factors only. HR factors need home and road home-run splits, which were not built for this release. <span class="placeholder">[ADD: HR park factors once home/road HR splits are aggregated]</span></li>
+    <li>{lo.team}’s 2026 home games averaged under six total runs. That could be a pitcher’s park or missing runs in that park’s tracking. <span class="placeholder">[ADD: check {lo.team} 2026 home scores against official NECBL box scores]</span></li>
+    <li>Neutral-site and tournament games count as the listed home team’s, and schedules are unbalanced, so road environments differ by team.</li>
+    <li>Runs only. Home-run factors need home and road home-run splits, which aren’t built yet. <span class="placeholder">[ADD: HR park factors once home/road HR splits are aggregated]</span></li>
   </ul>
 
-  <h2>What a front office could do with this</h2>
+  <h2>How I’d use it</h2>
   <ul>
-    <li>Use shrunk, multi-year park factors for summer-league evaluation, never one raw summer.</li>
-    <li>Carry the interval, not just the point estimate, into any player adjustment, so a big park factor with a wide interval moves a player less.</li>
-    <li>Flag outlier parks (like {lo.team} in 2026) for a data audit before treating them as real.</li>
+    <li>Use shrunk, multi-year park factors for summer evaluation, not one raw summer.</li>
+    <li>Carry the interval into player adjustments, so a big factor with a wide interval moves a player less.</li>
+    <li>Audit the data for outlier parks like {lo.team} before treating them as real.</li>
   </ul>
 </CaseStudy>

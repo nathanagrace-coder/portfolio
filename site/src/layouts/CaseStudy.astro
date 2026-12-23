@@ -15,7 +15,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
     author: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
-    datePublished: '2026-12-22', dateModified: '2026-12-22', mainEntityOfPage: pageUrl, keywords: keywords.join(', '),
+    mainEntityOfPage: pageUrl, keywords: keywords.join(', '),
     about: ['NECBL', 'NCAA Division I baseball', 'Baseball analytics'],
   },
   {
@@ -31,7 +31,7 @@ const jsonLd = [
   <article>
     <p class="crumb"><a href={`${base}/analysis/`}>League analysis</a></p>
     <h1>{title}</h1>
-    <p class="byline">By <a href={`${base}/`}>{person.name}</a>, published <time datetime="2026-12-22">December 22, 2026</time></p>
+    <p class="byline">By <a href={`${base}/`}>{person.name}</a></p>
     <div class="summary"><slot name="summary" /></div>
     <dl class="fields meta">
       <div><dt>Question</dt><dd>{question}</dd></div>

@@ -53,6 +53,6 @@ cd ../site && npm install && npm run dev
 
 ## Before you publish
 - Fill or remove every `[ADD: …]` placeholder (`grep -rn "\[ADD" site/src`).
-- The analysis uses aggregates derived from licensed TruMedia and TrackMan data reached through team work.
-  Get written OK from Northeastern Baseball and the Newport Gulls (and check the vendor terms) before the repository and site go public.
+- The analysis uses aggregates derived from TruMedia and TrackMan data reached through team work, published with
+  full permission from the teams.
 - Re-run `Rscript analysis/run_all.R`. Its privacy scan must pass.

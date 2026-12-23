@@ -53,8 +53,8 @@ Without the source exports you can still rebuild every chart: delete `R/01_*` an
 | NECBL 2026 | TrackMan plate-appearance and pitch tables from 247 tracked games (summed to team; 230 complete games used) | team-season, league-season, game scores |
 | NECBL 2021–2025 | League constants (pooled runs per PA, wOBA) and team park-factor table from the league database | league / team (as supplied) |
 
-These are licensed data products accessed through the author's work. Only derived aggregates are
-published. Confirm vendor and team permission before making the repository public.
+These are licensed data products accessed through the author's work and published with permission.
+Only derived aggregates are published.
 
 ## Privacy rules enforced in code
 - Player-level rows are summed to team in the same step that reads them and are never written.

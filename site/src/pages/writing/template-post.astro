@@ -7,15 +7,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const root = new URL(`${base}/`, Astro.site).href;
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: '[ADD: post title]',
-  author: { '@id': `${root}#person`, '@type': 'Person', name: person.name }, datePublished: '[ADD: YYYY-MM-DD]',
+  author: { '@id': `${root}#person`, '@type': 'Person', name: person.name },
 }];
 ---
 <Base title="Template post" description="Template for a writing post on Nathan Grace’s portfolio. Replace every placeholder before publishing." ogType="article" jsonLd={jsonLd} noindex>
   <article class="prose">
     <p class="small"><a href={`${base}/writing/`}>Writing and research</a></p>
     <h1>[ADD: post title — state the finding, not the topic]</h1>
-    <p class="muted">[ADD: date] · [ADD: reading time]</p>
-
+    
     <div class="summary">
       <p>[ADD: a 2–3 sentence plain-language summary of the finding, quotable on its own by a recruiter or a search tool.]</p>
     </div>
