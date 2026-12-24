@@ -69,7 +69,10 @@ export const roles = [
 ];
 
 export const toolkit = {
-  code: ['R', 'RStudio', 'R Shiny', 'Excel', 'SQLite', 'PostgreSQL', 'XGBoost'],
+  code: ['R and RStudio', 'R Shiny (modular apps)', 'tidyverse (dplyr, tidyr, stringr, purrr, readr)', 'ggplot2', 'data.table', 'SQL: SQLite and PostgreSQL', 'Python (NumPy, OpenCV, PyArrow)', 'JavaScript', 'Excel and openxlsx', 'Git'],
+  engineering: ['targets pipelines with validated vendor ingest', 'Numbered SQL migrations (SQLite and PostgreSQL)', 'testthat suites on synthetic test databases', 'renv locked dependencies', 'Role-based sign-in and password hashing', 'Scripted deploys to Posit Connect'],
+  modeling: ['XGBoost', 'Generalized additive models (mgcv)', 'Mixed-effects models (lme4)', 'Empirical-Bayes shrinkage', 'Gaussian mixture clustering for pitch classification', 'Stuff+ and Location+', 'xwOBA, run expectancy and win probability', 'Pitch movement, arm angle and induced vertical break'],
+  scouting: ['MLB Draft scouting reports and player evaluations', 'Advance-scouting reports and opponent pitcher packets', 'Catcher call cards and defensive pocket cards', 'Pitch-tipping reports from video', 'In-game support for professional scouts', 'Writing for coaches, players and scouts in plain language'],
   baseballTech: ['TrackMan', 'Synergy Sports', 'TruMedia', 'HitTrax', 'Blast Motion', 'Rapsodo', 'AWRE Sports'],
   certifications: ['Google Data Analysis with R Programming', 'Rapsodo Baseball Hitting', 'Rapsodo Baseball Pitching'],
   affiliations: ['Society for American Baseball Research (SABR)', 'Friend of Athletics Award, Johnson & Wales University Athletics (2025)'],
@@ -77,7 +80,7 @@ export const toolkit = {
 
 export const knowsAbout = [
   'Baseball operations', 'Baseball analytics', 'Scouting', 'MLB Draft scouting', 'Player development', 'R', 'R Shiny',
-  'Statistical modeling', 'Pitch movement', 'Induced vertical break', 'TrackMan', 'Synergy Sports', 'TruMedia', 'NCAA Division I baseball', 'NECBL',
+  'Statistical modeling', 'Advance scouting', 'Python', 'SQL', 'PostgreSQL', 'Pitch movement', 'Induced vertical break', 'TrackMan', 'Synergy Sports', 'TruMedia', 'NCAA Division I baseball', 'NECBL',
 ];
 
 export const featured = {

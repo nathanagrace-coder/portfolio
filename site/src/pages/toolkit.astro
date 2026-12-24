@@ -2,18 +2,21 @@
 import Base from '../layouts/Base.astro';
 import { toolkit } from '../lib/site';
 const groups = [
+  { id: 'scouting', title: 'Scouting communication', items: toolkit.scouting },
   { id: 'code', title: 'Code and data', items: toolkit.code },
+  { id: 'modeling', title: 'Modeling and metrics', items: toolkit.modeling },
+  { id: 'eng', title: 'App engineering', items: toolkit.engineering },
   { id: 'tech', title: 'Baseball technology', items: toolkit.baseballTech },
   { id: 'certs', title: 'Certifications and affiliations', items: [...toolkit.certifications, ...toolkit.affiliations] },
 ];
 ---
 <Base
   title="Toolkit and credentials"
-  description="Nathan Grace’s toolkit: R, R Shiny, SQL and XGBoost; TrackMan, Synergy, TruMedia, HitTrax, Blast Motion and Rapsodo; Google Data Analysis with R; SABR member."
+  description="Nathan Grace’s toolkit: scouting reports and advance-scouting packets; R, R Shiny, SQL, Python and XGBoost; TrackMan, Synergy, TruMedia, HitTrax, Blast Motion and Rapsodo."
 >
   <header class="page-head">
     <h1>Toolkit and credentials</h1>
-    <p class="lede">What I work with day to day, as listed on my résumé.</p>
+    <p class="lede">What I work with day to day, from my résumé and the apps I’ve built.</p>
   </header>
   <div class="groups">
     {groups.map((g) => (

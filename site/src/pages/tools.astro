@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import pitcherCard from '../assets/tools/pitcher-card.webp';
 import teamProfile from '../assets/tools/team-profile.webp';
+import modelRegistry from '../assets/tools/video-model-registry.webp';
+import gullsMethod from '../assets/tools/gulls-methodology.webp';
 // Descriptions come from the résumé and from public-safe summaries supplied by the project
 // sessions themselves. No player data, team data or hosting details. Screenshots come from the
 // college portal running on its synthetic test database (made-up players and teams), cropped below the logo bar.
@@ -61,6 +63,19 @@ import teamProfile from '../assets/tools/team-profile.webp';
     </ul>
   </section>
 
+  <section aria-labelledby="scout-h">
+    <h2 id="scout-h">Scouting communication</h2>
+    <p>What the apps hand to coaches, catchers and scouts. Each piece is built to be read quickly in a dugout, a bullpen or the stands.</p>
+    <ul>
+      <li><strong>Opponent pitcher reports.</strong> For each batter side: the arsenal with Stuff+, pitch mix by count and where pitches end up. A detail page on misses and chases prints only when it has a finding.</li>
+      <li><strong>Catcher call cards and defensive pocket cards.</strong> Printed at 5×3 inches to cut and carry. A pocket card gives no shade or shift call with fewer than 30 balls in play.</li>
+      <li><strong>Matchup planner.</strong> Sets the available arms against any stretch of the opposing lineup, with a pitch budget for each arm.</li>
+      <li><strong>Pitch-tipping reports.</strong> Pose tracking on delivery video (Python, OpenCV) flags possible tells. Each tell gets a confidence tier from a false-discovery-rate check, the cue in plain words, and whether it shows early enough to relay.</li>
+      <li><strong>Professional scouts.</strong> At the Gulls I coordinated player information and in-game support for scouts at the park, alongside advance-scouting reports for our staff.</li>
+      <li><strong>Draft reports.</strong> At Reliance Baseball I write 20–80 scouting reports and player evaluations on draft prospects for the operations team.</li>
+    </ul>
+  </section>
+
   <section aria-labelledby="patterns-h">
     <h2 id="patterns-h">Patterns these apps share</h2>
     <ul>
@@ -74,7 +89,7 @@ import teamProfile from '../assets/tools/team-profile.webp';
 
   <section aria-labelledby="shots-h">
     <h2 id="shots-h">Screenshots</h2>
-    <p>From the college staff portal, running on its synthetic test database. Every player and team here is made up.</p>
+    <p>The first two come from the college staff portal running on its synthetic test database, so every player and team is made up. The last two show pages that hold no player data.</p>
     <figure class="shot">
       <Image src={pitcherCard} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Pitcher card for a made-up pitcher: headline strikeout, walk, miss-rate and xwOBA numbers against the D1 average, two-week trend lines, split meters against left- and right-handed hitters, and an arsenal table by pitch type." />
       <figcaption>Pitcher card. Every number sits next to its D1 baseline, and the red and blue shading flags clear differences.</figcaption>
@@ -82,6 +97,14 @@ import teamProfile from '../assets/tools/team-profile.webp';
     <figure class="shot">
       <Image src={teamProfile} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Team profile for a made-up team: hitting and pitching meters ranking the team among D1 teams, and a pitcher table with whiff, chase, hard-hit, xwOBA and pitch mix." />
       <figcaption>Team profile. Meters rank the team among D1 teams, the same way staff scout an opponent.</figcaption>
+    </figure>
+    <figure class="shot">
+      <Image src={modelRegistry} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Model registry page in the college portal’s video and analytics app: a banner reading Models organize evidence, they do not make the decision, and cards for expected results, swing decisions, training transfer and pitch quality, each listing what it shows and how it is checked." />
+      <figcaption>Model registry, college video and analytics app. Each model states the question it answers, what staff will see and how the result is checked.</figcaption>
+    </figure>
+    <figure class="shot">
+      <Image src={gullsMethod} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Methodology index in the Newport Gulls portal: an interactive Location+ guide, planned Stuff+ and Pitching+ chapters, and a How to Read the Portal section listing the hitting and pitching metrics the portal reports." />
+      <figcaption>Methodology index, Newport Gulls portal. Coaches and players can see how every metric is defined before they read a report.</figcaption>
     </figure>
   </section>
 </Base>
