@@ -60,7 +60,7 @@ export const roles = [
     ],
   },
   {
-    org: 'Johnson & Wales University Baseball', place: 'Providence, RI', title: 'Team Manager; Director of Player Development and Analytics',
+    org: 'Johnson & Wales University Baseball', place: 'Providence, RI', title: 'Team Manager – Director of Player Development and Analytics',
     dates: 'December 2023 – May 2026', start: '2023-12',
     bullets: [
       'Supported three collegiate seasons through Rapsodo and AWRE Sports operation, equipment preparation, practice setup, player-information systems and daily team logistics.',
