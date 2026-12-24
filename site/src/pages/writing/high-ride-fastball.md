@@ -3,8 +3,8 @@ layout: ../../layouts/Post.astro
 title: A High-Ride Fastball Environment in the New England Collegiate Baseball League
 metaTitle: A high-ride fastball environment in the NECBL
 subtitle: What six seasons of TrackMan data reveal about four-seam movement, scouting context, and the limits of attributing that movement with data presented
-description: Six seasons of NECBL TrackMan data show 2026 four-seam fastballs averaging 19.9 inches of IVB, 1.03 inches above a trend- and kinematics-adjusted expectation.
-summary: Six seasons of NECBL TrackMan data (2021–2026, 108,351 four-seam fastballs) show 2026 fastballs carrying more ride than expected. Four-seamers averaged 19.9 inches of induced vertical break against a model prediction of 18.94, built from velocity, spin, release point and extension. That +1.03-inch gap (95% interval 0.28–1.76) is consistent with the league’s prominent-seamed ball adding ride, though observational data can’t prove the ball is the cause.
+description: Six seasons of NECBL TrackMan data show 2026 four-seam fastballs averaging 19.96 inches of IVB, 1.03 inches above a trend- and kinematics-adjusted expectation.
+summary: Six seasons of NECBL TrackMan data (2021–2026, 108,351 four-seam fastballs) show 2026 fastballs carrying more ride than expected. Four-seamers averaged 19.96 inches of induced vertical break against a model prediction of 18.94, built from velocity, spin, release point and extension. That +1.03-inch gap (95% interval 0.28–1.76) is consistent with the league’s prominent-seamed ball adding ride, though observational data can’t prove the ball is the cause.
 keywords: [induced vertical break, TrackMan, collegiate baseball, seam height, fastball ride, baseball aerodynamics, NECBL]
 alsoOn: { name: Substack, url: "https://nategrace.substack.com/p/a-high-ride-fastball-environment" }
 order: 1

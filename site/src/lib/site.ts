@@ -69,7 +69,7 @@ export const roles = [
 ];
 
 export const toolkit = {
-  code: ['R', 'RStudio', 'R Shiny', 'tidyverse and ggplot2', 'Excel', 'SQLite', 'PostgreSQL', 'XGBoost'],
+  code: ['R', 'RStudio', 'R Shiny', 'Excel', 'SQLite', 'PostgreSQL', 'XGBoost'],
   baseballTech: ['TrackMan', 'Synergy Sports', 'TruMedia', 'HitTrax', 'Blast Motion', 'Rapsodo', 'AWRE Sports'],
   certifications: ['Google Data Analysis with R Programming', 'Rapsodo Baseball Hitting', 'Rapsodo Baseball Pitching'],
   affiliations: ['Society for American Baseball Research (SABR)', 'Friend of Athletics Award, Johnson & Wales University Athletics (2025)'],
@@ -86,5 +86,5 @@ export const featured = {
   url: 'https://nategrace.substack.com/p/a-high-ride-fastball-environment',
   datePublished: '2026-08-24',
   summary:
-    'Six seasons of NECBL TrackMan data (2021–2026, 108,351 four-seam fastballs) show 2026 fastballs carrying more ride than expected. Four-seamers averaged 19.9 inches of induced vertical break against a model prediction of 18.94, built from velocity, spin, release point and extension. That +1.03-inch gap (95% interval: 0.28–1.76) is consistent with the league’s prominent-seamed ball adding ride, though observational data can’t prove the ball is the cause.',
+    'Six seasons of NECBL TrackMan data (2021–2026, 108,351 four-seam fastballs) show 2026 fastballs carrying more ride than expected. Four-seamers averaged 19.96 inches of induced vertical break against a model prediction of 18.94, built from velocity, spin, release point and extension. That +1.03-inch gap (95% interval: 0.28–1.76) is consistent with the league’s prominent-seamed ball adding ride, though observational data can’t prove the ball is the cause.',
 };
