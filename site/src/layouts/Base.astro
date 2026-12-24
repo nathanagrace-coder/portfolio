@@ -11,7 +11,7 @@ interface Props {
   jsonLd?: object[];
   noindex?: boolean;
 }
-const { title, description, ogImage = 'og/og-default.png', ogImageAlt = 'Baseball operations, analytics and scouting professional', ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
+const { title, description, ogImage = 'og/og-default.png', ogImageAlt = 'Baseball operations & analytics professional', ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}/${p.replace(/^\//, '')}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
