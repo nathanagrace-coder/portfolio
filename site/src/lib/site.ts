@@ -8,7 +8,7 @@ export const person = {
   linkedinLabel: 'linkedin.com/in/nathan-grace-mba',
   jobTitle: 'Director of Analytics, Northeastern University Baseball',
   pitch:
-    'Baseball operations and analytics staffer who builds authenticated R Shiny portals and TrackMan pitching research for coaches and scouts.',
+    'Baseball operations and analytics professional who builds authenticated R Shiny portals and communicates critical information to coaches and scouts.',
   seeking: '2027 co-op: baseball operations, scouting or analytics',
 };
 

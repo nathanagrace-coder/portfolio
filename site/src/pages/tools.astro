@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import pitcherCard from '../assets/tools/pitcher-card.webp';
 import teamProfile from '../assets/tools/team-profile.webp';
-import modelRegistry from '../assets/tools/video-model-registry.webp';
-import gullsMethod from '../assets/tools/gulls-methodology.webp';
+import drillLibrary from '../assets/tools/video-drill-library.webp';
+import gullsHome from '../assets/tools/gulls-home.webp';
 // Descriptions come from the résumé and from public-safe summaries supplied by the project
 // sessions themselves. No player data, team data or hosting details. Screenshots come from the
 // college portal running on its synthetic test database (made-up players and teams), cropped below the logo bar.
@@ -89,7 +89,7 @@ import gullsMethod from '../assets/tools/gulls-methodology.webp';
 
   <section aria-labelledby="shots-h">
     <h2 id="shots-h">Screenshots</h2>
-    <p>The first two come from the college staff portal running on its synthetic test database, so every player and team is made up. The last two show pages that hold no player data.</p>
+    <p>The first two come from the college staff portal running on its synthetic test database, so every player and team is made up. The drill library runs on an empty test database with a few made-up drills, and the Gulls page shows only counts.</p>
     <figure class="shot">
       <Image src={pitcherCard} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Pitcher card for a made-up pitcher: headline strikeout, walk, miss-rate and xwOBA numbers against the D1 average, two-week trend lines, split meters against left- and right-handed hitters, and an arsenal table by pitch type." />
       <figcaption>Pitcher card. Every number sits next to its D1 baseline, and the red and blue shading flags clear differences.</figcaption>
@@ -99,12 +99,12 @@ import gullsMethod from '../assets/tools/gulls-methodology.webp';
       <figcaption>Team profile. Meters rank the team among D1 teams, the same way staff scout an opponent.</figcaption>
     </figure>
     <figure class="shot">
-      <Image src={modelRegistry} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Model registry page in the college portal’s video and analytics app: a banner reading Models organize evidence, they do not make the decision, and cards for expected results, swing decisions, training transfer and pitch quality, each listing what it shows and how it is checked." />
-      <figcaption>Model registry, college video and analytics app. Each model states the question it answers, what staff will see and how the result is checked.</figcaption>
+      <Image src={drillLibrary} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Drill library in the college portal’s video and analytics app: filters by area, status and family, and approved drill cards for baserunning, catching and hitting, each with its purpose, setup, coaching cue and volume." />
+      <figcaption>Drill library, college video and analytics app. Each drill carries its purpose, setup, one coaching cue and the volume, so players get the same instructions every time.</figcaption>
     </figure>
     <figure class="shot">
-      <Image src={gullsMethod} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Methodology index in the Newport Gulls portal: an interactive Location+ guide, planned Stuff+ and Pitching+ chapters, and a How to Read the Portal section listing the hitting and pitching metrics the portal reports." />
-      <figcaption>Methodology index, Newport Gulls portal. Coaches and players can see how every metric is defined before they read a report.</figcaption>
+      <Image src={gullsHome} widths={[720, 1440, 2160]} sizes="(min-width: 960px) 900px, 100vw" alt="Home page of the Newport Gulls analytics portal: the club logo, links to the Player Hub and leaderboards, and a coverage snapshot counting hitters, pitchers, game cards and season cards." />
+      <figcaption>Home page, Newport Gulls portal. Staff see how much of the roster has reports and cards before they open one.</figcaption>
     </figure>
   </section>
 </Base>
